@@ -162,7 +162,9 @@ takes a single stream and refuses layers. The returned `Outbound` is what the SF
 answers its offer by it: the payload type, `RtxPayloadType` and `TransportCcExtensionId` are those it
 offered. When the request fails, the client answers the section as inactive and may reuse it later.
 A screen share with sound carries `AudioOffer` too; sent again for a running share, it answers with what
-the share runs with.
+the share runs with, and adds the sound to a share started without it when `AudioOffer` is there (the
+picture and its `Offer` stay as they are). Those who watch the share already get the track of the sound
+as a `HybridSessionPeerMediaChangedNotification` of the screen with its `Inbound`.
 
 When `RtxPayloadType` is not 0, the client answers NACKs of the SFU for that track by resending the lost
 packets as RTX (RFC 4588) with `RtxPayloadType` and `RtxSSRC`; the SFU knows no other SSRC. An
