@@ -1,5 +1,10 @@
 namespace Shared.Models.Media;
 
+/// <summary>
+/// A stream the SFU receives from a client, as it took it from the <see cref="OutboundOffer"/>: the SSRCs,
+/// payload types and extension ids are the ones the client offered, the codec and its settings are what the
+/// SFU picked. The client answers its offer by it.
+/// </summary>
 public record Outbound
 {
     public required string Id { get; init; }
@@ -13,8 +18,8 @@ public record Outbound
     public int Channels { get; init; }
 
     /// <summary>
-    /// Payload type of the stream the client retransmits lost packets of the track on (RFC 4588),
-    /// or 0 when the track has none and lost packets are not resent.
+    /// Payload type of the stream the client retransmits lost packets of the track on (RFC 4588), one it
+    /// offered, or 0 when the track has none and lost packets are not resent.
     /// </summary>
     public int RtxPayloadType { get; init; }
 
@@ -23,7 +28,7 @@ public record Outbound
 
     /// <summary>
     /// Id the SFU reads the transport-wide sequence number of the packets under, and answers with
-    /// transport-cc feedback on, or 0 when it gives none. The same for every track of a server.
+    /// transport-cc feedback on, as the client offered it; 0 when it gives none.
     /// </summary>
     public int TransportCcExtensionId { get; init; }
 

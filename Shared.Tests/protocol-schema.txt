@@ -1,4 +1,4 @@
-version 3
+version 4
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -964,16 +964,19 @@ HybridSessionSetSoundMuteRequest.RequestId: Guid
 HybridSessionSetSoundMuteRequest.SessionId: Int32
 HybridSessionSetSoundMuteResponse.IsMuted: Boolean
 HybridSessionSetSoundMuteResponse.RequestId: Guid
+HybridSessionStartScreenShareRequest.AudioOffer: OutboundOffer
+HybridSessionStartScreenShareRequest.Offer: OutboundOffer
 HybridSessionStartScreenShareRequest.RequestId: Guid
 HybridSessionStartScreenShareRequest.SessionId: Int32
-HybridSessionStartScreenShareRequest.WithAudio: Boolean
 HybridSessionStartScreenShareResponse.AudioOutbound: Outbound
 HybridSessionStartScreenShareResponse.Outbound: Outbound
 HybridSessionStartScreenShareResponse.RequestId: Guid
+HybridSessionStartVideoRequest.Offer: OutboundOffer
 HybridSessionStartVideoRequest.RequestId: Guid
 HybridSessionStartVideoRequest.SessionId: Int32
 HybridSessionStartVideoResponse.Outbound: Outbound
 HybridSessionStartVideoResponse.RequestId: Guid
+HybridSessionStartVoiceRequest.Offer: OutboundOffer
 HybridSessionStartVoiceRequest.RequestId: Guid
 HybridSessionStartVoiceRequest.SessionId: Int32
 HybridSessionStartVoiceResponse.Outbound: Outbound
@@ -1090,6 +1093,12 @@ NewChatMessageModel.ScheduledAt: DateTimeOffset?
 NewChatMessageModel.TextContent: ChatTextContentDTO
 NewDeviceDTO.IsTemporary: Boolean
 NewDeviceDTO.PublicKey: String
+OfferedCodec.Channels: Int32
+OfferedCodec.ClockRate: Int32
+OfferedCodec.FormatParameters: String
+OfferedCodec.MimeType: String
+OfferedCodec.PayloadType: Int32
+OfferedCodec.RtxPayloadType: Int32
 Outbound.Channels: Int32
 Outbound.ClockRate: Int32
 Outbound.FecLossPercent: Int32
@@ -1105,6 +1114,12 @@ Outbound.SSRC: UInt32
 Outbound.SourceType: MediaSourceType
 Outbound.TransportCcExtensionId: Int32
 Outbound.UserId: Int32
+OutboundOffer.Codecs: List<OfferedCodec>
+OutboundOffer.HeaderExtensions: List<RtpHeaderExtension>
+OutboundOffer.Mid: String
+OutboundOffer.Rids: List<String>
+OutboundOffer.RtxSSRC: UInt32
+OutboundOffer.SSRC: UInt32
 PeerDTO.AfkMessage: String
 PeerDTO.Inbounds: Dictionary<String, Inbound>
 PeerDTO.IsAfk: Boolean
@@ -1163,6 +1178,8 @@ RoleDTO.Revision: Int64
 RoleUpdateDTO.Color: Int32?
 RoleUpdateDTO.Name: String
 RoleUpdateDTO.Permissions: Permission
+RtpHeaderExtension.Id: Int32
+RtpHeaderExtension.Uri: String
 SFUNodeConnectionState = enum Connecting=0, Connected=1, Unresponsive=2, Disconnected=3
 SFUNodeDTO.ConnectionError: String
 SFUNodeDTO.ConnectionState: SFUNodeConnectionState?
