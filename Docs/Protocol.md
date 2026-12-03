@@ -151,12 +151,27 @@ Joining a hybrid session gives `TransportData` (ICE parameters and candidates, D
 `HybridSessionConnectTransportRequest`. `HybridSessionJoinRequest.ClientEpoch` identifies the
 client's DTLS context: while it stays the same, the SFU reuses the transport it has.
 
-Every `Outbound` carries the payload type and SSRC the client sends the track with. When
-`RtxPayloadType` is not 0, the client answers NACKs of the SFU for that track by resending the lost
+The client offers what it sends, as the offerer of its own WebRTC round. To start a voice, a camera or
+a screen it first makes the offer with a new section in it, then sends `HybridSessionStartVoiceRequest`,
+`HybridSessionStartVideoRequest` or `HybridSessionStartScreenShareRequest` with an `OutboundOffer` read
+from that section: its mid, the SSRC of the stream and of its RTX stream, every codec it offers with the
+payload type it offers it under, and the header extensions with their ids. The server picks the codec by
+the media settings of the session, `UnsupportedMedia` when none of the offered fits, and the SFU creates
+the producer with the SSRCs of the client. `OutboundOffer.Rids` is reserved for simulcast: protocol 4
+takes a single stream and refuses layers. The returned `Outbound` is what the SFU took, and the client
+answers its offer by it: the payload type, `RtxPayloadType` and `TransportCcExtensionId` are those it
+offered. When the request fails, the client answers the section as inactive and may reuse it later.
+A screen share with sound carries `AudioOffer` too; sent again for a running share, it answers with what
+the share runs with, and adds the sound to a share started without it when `AudioOffer` is there (the
+picture and its `Offer` stay as they are). Those who watch the share already get the track of the sound
+as a `HybridSessionPeerMediaChangedNotification` of the screen with its `Inbound`.
+
+When `RtxPayloadType` is not 0, the client answers NACKs of the SFU for that track by resending the lost
 packets as RTX (RFC 4588) with `RtxPayloadType` and `RtxSSRC`; the SFU knows no other SSRC. An
 `Inbound` has no RTX stream: the SFU resends a lost packet as it was, on the same SSRC, so the client
 only has to ask for it with a NACK, and only when `IsNackEnabled` says the SFU keeps the packets of
-the track. `Inbound.JitterBufferMs` is how long the client buffers the track. An Opus `Outbound`
+the track. `Inbound.JitterBufferMs` is how long the client buffers the track. For receiving, the client
+still describes the SFU as the offerer itself, with the SSRC of each `Inbound`. An Opus `Outbound`
 says how the client encodes it: `IsFecEnabled`, `FecLossPercent` and `IsDtxEnabled`.
 
 A hybrid session carries its media settings in `HybridSessionDTO.Media` (`HybridMediaSettingsDTO`):

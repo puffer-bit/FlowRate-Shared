@@ -46,6 +46,13 @@ public static class Limits
     public const int SessionCategoriesMaxCount = 50;
     public const int SessionLayoutIndexMax = 1000;
     public const int UrlMaxLength = 2048;
+
+    // The streams a client offers to send (OutboundOffer)
+    public const int MidMaxLength = 32;
+    public const int FormatParametersMaxLength = 512;
+    public const int OfferedCodecsMaxCount = 32;
+    public const int OfferedHeaderExtensionsMaxCount = 16;
+    public const int RidsMaxCount = 4;
     public const int KeyFrameRequestDelayMinMs = 0;
     public const int KeyFrameRequestDelayMaxMs = 10_000;
     public const int JitterBufferMinMs = 20;

@@ -93,10 +93,16 @@ public static class ProtocolVersion
     //    CoordinatorBots/CreateBot/BotLoginCode/DeleteBotRequest with their responses.
     //    Sending without waiting, added without a new version (older readers ignore the fields):
     //    NewChatMessageModel.ClientMessageId, ChatMessageDTO.ClientMessageId and SendMessageResponse.Message.
-    public const int Current = 3;
+    // 4: the client offers what it sends. HybridSessionStartVoiceRequest, HybridSessionStartVideoRequest and
+    //    HybridSessionStartScreenShareRequest carry an OutboundOffer (mid, SSRC, RTX SSRC, the offered codecs
+    //    with their payload types, header extensions, and Rids reserved for simulcast) read from the offer of
+    //    the client; HybridSessionStartScreenShareRequest.WithAudio is AudioOffer. The SFU creates its
+    //    producers with the SSRCs of the client instead of its own, and Outbound echoes the offered payload
+    //    types and extension ids. The client answers its offer itself, so no SSRC is rewritten in an SDP.
+    public const int Current = 4;
 
     /// <summary>The oldest client version the server still serves.</summary>
-    public const int MinSupported = 3;
+    public const int MinSupported = 4;
 
     /// <summary>
     /// Request header with the client version. The server answers a version it does not serve with
