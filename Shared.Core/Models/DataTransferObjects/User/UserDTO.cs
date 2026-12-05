@@ -22,6 +22,9 @@ public class UserDTO
     public string? AvatarUrl { get; set; }
     public UserState State { get; set; }
 
+    /// <summary>When a freeze ends by itself; null for a user who is not frozen, or frozen until reinstated.</summary>
+    public DateTimeOffset? FrozenUntil { get; set; }
+
     /// <summary>
     /// The status as the receiver sees it: <see cref="UserStatus.Offline"/> for a user who is not connected or is
     /// invisible to others. A user always gets the status they picked for themselves.

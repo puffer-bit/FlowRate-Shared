@@ -101,6 +101,8 @@ BaseMessage <- "CoordinatorDeleteBotResponse": CoordinatorDeleteBotResponse
 BaseMessage <- "CoordinatorDeleteRoleRequest": CoordinatorDeleteRoleRequest
 BaseMessage <- "CoordinatorDeleteUserRequest": CoordinatorDeleteUserRequest
 BaseMessage <- "CoordinatorDeleteUserResponse": CoordinatorDeleteUserResponse
+BaseMessage <- "CoordinatorFreezeRequest": CoordinatorFreezeRequest
+BaseMessage <- "CoordinatorFreezeResponse": CoordinatorFreezeResponse
 BaseMessage <- "CoordinatorInfoRequest": CoordinatorInfoRequest
 BaseMessage <- "CoordinatorInfoResponse": CoordinatorInfoResponse
 BaseMessage <- "CoordinatorOnlineUsersChangedNotification": CoordinatorOnlineUsersChangedNotification
@@ -117,8 +119,6 @@ BaseMessage <- "CoordinatorSetAvatarRequest": CoordinatorSetAvatarRequest
 BaseMessage <- "CoordinatorSetAvatarResponse": CoordinatorSetAvatarResponse
 BaseMessage <- "CoordinatorSetIdleRequest": CoordinatorSetIdleRequest
 BaseMessage <- "CoordinatorSetIdleResponse": CoordinatorSetIdleResponse
-BaseMessage <- "CoordinatorSetUserStateRequest": CoordinatorSetUserStateRequest
-BaseMessage <- "CoordinatorSetUserStateResponse": CoordinatorSetUserStateResponse
 BaseMessage <- "CoordinatorSetUserStatusRequest": CoordinatorSetUserStatusRequest
 BaseMessage <- "CoordinatorSetUserStatusResponse": CoordinatorSetUserStatusResponse
 BaseMessage <- "CoordinatorSettingsRequest": CoordinatorSettingsRequest
@@ -568,6 +568,13 @@ CoordinatorDeleteUserRequest.RequestId: Guid
 CoordinatorDeleteUserRequest.TargetUserId: Int32
 CoordinatorDeleteUserResponse.RequestId: Guid
 CoordinatorDeleteUserResponse.TargetUserId: Int32
+CoordinatorFreezeRequest.ExpiresAt: DateTimeOffset?
+CoordinatorFreezeRequest.IsFrozen: Boolean
+CoordinatorFreezeRequest.RequestId: Guid
+CoordinatorFreezeRequest.TargetUserId: Int32
+CoordinatorFreezeResponse.RequestId: Guid
+CoordinatorFreezeResponse.TargetUserId: Int32
+CoordinatorFreezeResponse.User: UserDTO
 CoordinatorInfoRequest.RequestId: Guid
 CoordinatorInfoResponse.Coordinator: CoordinatorSessionDTO
 CoordinatorInfoResponse.RequestId: Guid
@@ -637,12 +644,6 @@ CoordinatorSetIdleRequest.Level: IdleLevel
 CoordinatorSetIdleRequest.RequestId: Guid
 CoordinatorSetIdleResponse.Level: IdleLevel
 CoordinatorSetIdleResponse.RequestId: Guid
-CoordinatorSetUserStateRequest.RequestId: Guid
-CoordinatorSetUserStateRequest.State: UserState
-CoordinatorSetUserStateRequest.TargetUserId: Int32
-CoordinatorSetUserStateResponse.RequestId: Guid
-CoordinatorSetUserStateResponse.TargetUserId: Int32
-CoordinatorSetUserStateResponse.User: UserDTO
 CoordinatorSetUserStatusRequest.RequestId: Guid
 CoordinatorSetUserStatusRequest.Status: UserStatus
 CoordinatorSetUserStatusResponse.RequestId: Guid
@@ -1256,6 +1257,7 @@ UserDTO.CoordinatorInstanceId: String
 UserDTO.Device: UserDeviceDTO
 UserDTO.DisplayName: String
 UserDTO.FirstConnectedAt: DateTimeOffset
+UserDTO.FrozenUntil: DateTimeOffset?
 UserDTO.Id: Int32
 UserDTO.Ip: String
 UserDTO.Kind: UserKind

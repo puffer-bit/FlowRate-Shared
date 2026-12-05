@@ -333,11 +333,12 @@ public class MessageValidatorTests
     }
 
     [Fact]
-    public void SetUserState_OnlyFreezesOrReinstates()
+    public void Freeze_EndsOnlyAFreeze()
     {
-        Assert.True(MessageValidator.TryValidate(new CoordinatorSetUserStateRequest(2, Shared.Enums.User.UserState.Suspended), out _));
-        Assert.True(MessageValidator.TryValidate(new CoordinatorSetUserStateRequest(2, Shared.Enums.User.UserState.Normal), out _));
-        Assert.False(MessageValidator.TryValidate(new CoordinatorSetUserStateRequest(2, Shared.Enums.User.UserState.Banned), out _));
+        Assert.True(MessageValidator.TryValidate(new CoordinatorFreezeRequest(2, true), out _));
+        Assert.True(MessageValidator.TryValidate(new CoordinatorFreezeRequest(2, true, DateTimeOffset.UtcNow.AddHours(1)), out _));
+        Assert.True(MessageValidator.TryValidate(new CoordinatorFreezeRequest(2, false), out _));
+        Assert.False(MessageValidator.TryValidate(new CoordinatorFreezeRequest(2, false, DateTimeOffset.UtcNow.AddHours(1)), out _));
         Assert.True(MessageValidator.TryValidate(new CoordinatorBanRequest(2, Shared.Enums.User.BanKind.Ip, "spam"), out _));
         Assert.False(MessageValidator.TryValidate(new CoordinatorBanRequest(2, Shared.Enums.User.BanKind.Ip, new string('a', 1001)), out _));
     }
