@@ -99,6 +99,9 @@ public static class ProtocolVersion
     //    the client; HybridSessionStartScreenShareRequest.WithAudio is AudioOffer. The SFU creates its
     //    producers with the SSRCs of the client instead of its own, and Outbound echoes the offered payload
     //    types and extension ids. The client answers its offer itself, so no SSRC is rewritten in an SDP.
+    //    Freezing for a while, without a new version (one server, its clients updated with it):
+    //    CoordinatorFreezeRequest(IsFrozen, ExpiresAt) and CoordinatorFreezeResponse instead of
+    //    CoordinatorSetUserStateRequest/Response; UserDTO.FrozenUntil.
     public const int Current = 4;
 
     /// <summary>The oldest client version the server still serves.</summary>
