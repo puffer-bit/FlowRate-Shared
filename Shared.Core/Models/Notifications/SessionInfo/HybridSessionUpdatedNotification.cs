@@ -78,6 +78,13 @@ public record HybridSessionPeerSoundMuteChangedNotification(int SessionId, int U
 public record HybridSessionPeerAfkChangedNotification(int SessionId, int UserId, bool IsAfk, string? Reason = null)
     : HybridSessionUpdatedNotification;
 
+/// <summary>
+/// The peer started or stopped receiving media of the session: a voice, a camera, a watched screen share or its sound.
+/// Set by the server from what the SFU sends the peer; clients show it on bots only.
+/// </summary>
+public record HybridSessionPeerListeningChangedNotification(int SessionId, int UserId, bool IsListening)
+    : HybridSessionUpdatedNotification;
+
 public record HybridSessionPeerPokedNotification(int SessionId, int UserId, int InitiatorUserId, string? Message = null)
     : HybridSessionUpdatedNotification;
 

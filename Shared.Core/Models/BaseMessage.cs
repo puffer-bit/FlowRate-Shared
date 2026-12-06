@@ -106,6 +106,7 @@ namespace Shared.Models;
 [JsonDerivedType(typeof(HybridSessionPeerSoundMuteChangedNotification), typeDiscriminator: "HybridSessionPeerSoundMuteChangedNotification")]
 [JsonDerivedType(typeof(HybridSessionPeerAfkChangedNotification), typeDiscriminator: "HybridSessionPeerAfkChangedNotification")]
 [JsonDerivedType(typeof(HybridSessionPeerPokedNotification), typeDiscriminator: "HybridSessionPeerPokedNotification")]
+[JsonDerivedType(typeof(HybridSessionPeerListeningChangedNotification), typeDiscriminator: "HybridSessionPeerListeningChangedNotification")]
 
 // Requests
 
@@ -208,6 +209,7 @@ namespace Shared.Models;
 [JsonDerivedType(typeof(HybridSessionSetAfkRequest), typeDiscriminator: "HybridSessionSetAfkRequest")]
 [JsonDerivedType(typeof(HybridSessionPokeRequest), typeDiscriminator: "HybridSessionPokeRequest")]
 [JsonDerivedType(typeof(HybridSessionMovePeerRequest), typeDiscriminator: "HybridSessionMovePeerRequest")]
+[JsonDerivedType(typeof(HybridSessionSetMediaSubscriptionRequest), typeDiscriminator: "HybridSessionSetMediaSubscriptionRequest")]
 
 
 // Responses
@@ -289,6 +291,7 @@ namespace Shared.Models;
 [JsonDerivedType(typeof(HybridSessionSetAfkResponse), typeDiscriminator: "HybridSessionSetAfkResponse")]
 [JsonDerivedType(typeof(HybridSessionPokeResponse), typeDiscriminator: "HybridSessionPokeResponse")]
 [JsonDerivedType(typeof(HybridSessionMovePeerResponse), typeDiscriminator: "HybridSessionMovePeerResponse")]
+[JsonDerivedType(typeof(HybridSessionSetMediaSubscriptionResponse), typeDiscriminator: "HybridSessionSetMediaSubscriptionResponse")]
 
 
 [JsonDerivedType(typeof(ErrorResponse), typeDiscriminator: "ErrorResponse")]
