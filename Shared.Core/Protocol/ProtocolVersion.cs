@@ -102,6 +102,9 @@ public static class ProtocolVersion
     //    Freezing for a while, without a new version (one server, its clients updated with it):
     //    CoordinatorFreezeRequest(IsFrozen, ExpiresAt) and CoordinatorFreezeResponse instead of
     //    CoordinatorSetUserStateRequest/Response; UserDTO.FrozenUntil.
+    //    Media of bots on request, without a new version (older servers answer the request with
+    //    UnsupportedRequest, older clients ignore the field): HybridSessionSetMediaSubscriptionRequest/Response,
+    //    PeerDTO.IsListening and HybridSessionPeerListeningChangedNotification.
     public const int Current = 4;
 
     /// <summary>The oldest client version the server still serves.</summary>

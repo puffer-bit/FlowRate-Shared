@@ -339,6 +339,9 @@ answers the bot requests with `UnsupportedRequest`.
   position is kept as anyone's, so its own unread counts work, but clients leave bots out of the readers of a
   message.
 - Clients mark bots with an icon next to the name, debug bots with an icon of their own.
+- **Media:** a bot in a hybrid session receives no voices and no cameras of the others until it asks with
+  `HybridSessionSetMediaSubscriptionRequest(Voices, Cameras)`; a person receives them from joining on, and may send the
+  request too. A joined peer starts again from that default. See [Media of a peer](#media-of-a-peer).
 
 ## Validation
 
@@ -712,6 +715,18 @@ passes it on), who alone changes its members and name; private chats do not depe
 camera is first announced to everyone without one, a screen share with `HasAudio`. A stop goes to everyone, with
 `InitiatorUserId` when someone else stopped it. `PeerDTO.IsScreenShareActive` and `PeerDTO.IsVideoShareActive` (the
 camera) give the same state to whoever sees the session later.
+
+Who receives the voices and cameras is set with `HybridSessionSetMediaSubscriptionRequest`: a person from joining on,
+a bot only after asking. Asking for a kind sends the tracks of that kind already running as
+`HybridSessionPeerMediaChangedNotification` with their `Inbound`, and the later ones as to anyone. Giving one up drops
+its inbounds on the SFU without a notification: the client stops them itself once answered. Screen shares and their
+sound are watched apart, with `HybridSessionSetScreenShareWatchRequest`, by bots as by persons.
+
+`PeerDTO.IsListening` and `HybridSessionPeerListeningChangedNotification` tell that a peer receives media of the
+session: an inbound of a voice or a camera (paused only while the client gets ready counts), or of a screen share or
+its sound it watches (one paused after watching or after the share stopped does not). The server sets it from what
+the SFU sends, so a client cannot hide it. Clients show it on bots only, as a recording mark: a person receives the
+voices all the time.
 
 ## Server restarts
 

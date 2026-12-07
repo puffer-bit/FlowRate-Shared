@@ -178,6 +178,7 @@ BaseMessage <- "HybridSessionPeerKickedNotification": HybridSessionPeerKickedNot
 BaseMessage <- "HybridSessionPeerLeftNotification": HybridSessionPeerLeftNotification
 BaseMessage <- "HybridSessionPeerListRequest": HybridSessionPeerListRequest
 BaseMessage <- "HybridSessionPeerListResponse": HybridSessionPeerListResponse
+BaseMessage <- "HybridSessionPeerListeningChangedNotification": HybridSessionPeerListeningChangedNotification
 BaseMessage <- "HybridSessionPeerMediaChangedNotification": HybridSessionPeerMediaChangedNotification
 BaseMessage <- "HybridSessionPeerMicrophoneMuteChangedNotification": HybridSessionPeerMicrophoneMuteChangedNotification
 BaseMessage <- "HybridSessionPeerMovedInNotification": HybridSessionPeerMovedInNotification
@@ -196,6 +197,8 @@ BaseMessage <- "HybridSessionSFUNodeChangedNotification": HybridSessionSFUNodeCh
 BaseMessage <- "HybridSessionSFUNodeConnectionChangedNotification": HybridSessionSFUNodeConnectionChangedNotification
 BaseMessage <- "HybridSessionSetAfkRequest": HybridSessionSetAfkRequest
 BaseMessage <- "HybridSessionSetAfkResponse": HybridSessionSetAfkResponse
+BaseMessage <- "HybridSessionSetMediaSubscriptionRequest": HybridSessionSetMediaSubscriptionRequest
+BaseMessage <- "HybridSessionSetMediaSubscriptionResponse": HybridSessionSetMediaSubscriptionResponse
 BaseMessage <- "HybridSessionSetMicrophoneMuteRequest": HybridSessionSetMicrophoneMuteRequest
 BaseMessage <- "HybridSessionSetMicrophoneMuteResponse": HybridSessionSetMicrophoneMuteResponse
 BaseMessage <- "HybridSessionSetScreenShareWatchRequest": HybridSessionSetScreenShareWatchRequest
@@ -887,6 +890,9 @@ HybridSessionPeerListRequest.RequestId: Guid
 HybridSessionPeerListRequest.SessionId: Int32
 HybridSessionPeerListResponse.Peers: Dictionary<Int32, PeerDTO>
 HybridSessionPeerListResponse.RequestId: Guid
+HybridSessionPeerListeningChangedNotification.IsListening: Boolean
+HybridSessionPeerListeningChangedNotification.SessionId: Int32
+HybridSessionPeerListeningChangedNotification.UserId: Int32
 HybridSessionPeerMediaChangedNotification.HasAudio: Boolean
 HybridSessionPeerMediaChangedNotification.Inbound: Inbound
 HybridSessionPeerMediaChangedNotification.InitiatorUserId: Int32?
@@ -946,6 +952,13 @@ HybridSessionSetAfkRequest.RequestId: Guid
 HybridSessionSetAfkRequest.SessionId: Int32
 HybridSessionSetAfkResponse.IsAfk: Boolean
 HybridSessionSetAfkResponse.RequestId: Guid
+HybridSessionSetMediaSubscriptionRequest.Cameras: Boolean
+HybridSessionSetMediaSubscriptionRequest.RequestId: Guid
+HybridSessionSetMediaSubscriptionRequest.SessionId: Int32
+HybridSessionSetMediaSubscriptionRequest.Voices: Boolean
+HybridSessionSetMediaSubscriptionResponse.Cameras: Boolean
+HybridSessionSetMediaSubscriptionResponse.RequestId: Guid
+HybridSessionSetMediaSubscriptionResponse.Voices: Boolean
 HybridSessionSetMicrophoneMuteRequest.IsMuted: Boolean
 HybridSessionSetMicrophoneMuteRequest.RequestId: Guid
 HybridSessionSetMicrophoneMuteRequest.SessionId: Int32
@@ -1126,6 +1139,7 @@ PeerDTO.Inbounds: Dictionary<String, Inbound>
 PeerDTO.IsAfk: Boolean
 PeerDTO.IsApproved: Boolean
 PeerDTO.IsConnected: Boolean
+PeerDTO.IsListening: Boolean
 PeerDTO.IsMicrophoneMuted: Boolean
 PeerDTO.IsRejected: Boolean
 PeerDTO.IsScreenAudioActive: Boolean

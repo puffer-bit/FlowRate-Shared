@@ -13,6 +13,11 @@ public class PeerDTO
     public bool IsScreenAudioActive { get; set; }
     /// <summary>The camera of the peer is on; everyone who sees the session is told, the track goes to its peers.</summary>
     public bool IsVideoShareActive { get; set; }
+    /// <summary>
+    /// The peer receives media of the session (a voice, a camera, a watched screen share or its sound), as the server
+    /// sends it; clients show it on bots only.
+    /// </summary>
+    public bool IsListening { get; set; }
     public bool IsMicrophoneMuted { get; set; }
     public bool IsSoundMuted { get; set; }
     public bool IsAfk { get; set; }
