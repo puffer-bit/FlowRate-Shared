@@ -53,6 +53,7 @@ public static class Limits
     public const int OfferedCodecsMaxCount = 32;
     public const int OfferedHeaderExtensionsMaxCount = 16;
     public const int RidsMaxCount = 4;
+    public const int ScalabilityModeMaxLength = 16;
     public const int KeyFrameRequestDelayMinMs = 0;
     public const int KeyFrameRequestDelayMaxMs = 10_000;
     public const int JitterBufferMinMs = 20;

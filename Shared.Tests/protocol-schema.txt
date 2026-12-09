@@ -1126,6 +1126,7 @@ Outbound.PayloadType: Int32
 Outbound.RtxPayloadType: Int32
 Outbound.RtxSSRC: UInt32
 Outbound.SSRC: UInt32
+Outbound.ScalabilityMode: String
 Outbound.SourceType: MediaSourceType
 Outbound.TransportCcExtensionId: Int32
 Outbound.UserId: Int32
@@ -1135,6 +1136,7 @@ OutboundOffer.Mid: String
 OutboundOffer.Rids: List<String>
 OutboundOffer.RtxSSRC: UInt32
 OutboundOffer.SSRC: UInt32
+OutboundOffer.ScalabilityMode: String
 PeerDTO.AfkMessage: String
 PeerDTO.Inbounds: Dictionary<String, Inbound>
 PeerDTO.IsAfk: Boolean
