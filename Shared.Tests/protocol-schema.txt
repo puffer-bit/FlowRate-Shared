@@ -618,6 +618,7 @@ CoordinatorSessionDTO.AllowOriginalImages: Boolean
 CoordinatorSessionDTO.AllowOriginalVideos: Boolean
 CoordinatorSessionDTO.ConnectedUsersCount: Int32
 CoordinatorSessionDTO.CreatedAt: DateTimeOffset
+CoordinatorSessionDTO.Features: List<String>
 CoordinatorSessionDTO.FirstLaunchedAt: DateTimeOffset
 CoordinatorSessionDTO.HeartbeatIntervalSeconds: Int32
 CoordinatorSessionDTO.HeartbeatTimeoutSeconds: Int32
