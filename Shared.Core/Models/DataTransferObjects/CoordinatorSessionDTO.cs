@@ -58,4 +58,11 @@ public class CoordinatorSessionDTO
 
     /// <summary>The revision of the stored settings these values come from.</summary>
     public long SettingsRevision { get; set; }
+
+    /// <summary>
+    /// What the server can do beyond protocol 4, by the names in <see cref="Protocol.ServerFeatures"/>, so the
+    /// client hides what the server lacks instead of finding out by ErrorCode.UnsupportedRequest. A client
+    /// ignores names it does not know; empty from servers that have nothing beyond protocol 4.
+    /// </summary>
+    public List<string> Features { get; set; } = [];
 }
