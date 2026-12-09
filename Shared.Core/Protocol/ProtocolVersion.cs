@@ -105,6 +105,18 @@ public static class ProtocolVersion
     //    Media of bots on request, without a new version (older servers answer the request with
     //    UnsupportedRequest, older clients ignore the field): HybridSessionSetMediaSubscriptionRequest/Response,
     //    PeerDTO.IsListening and HybridSessionPeerListeningChangedNotification.
+    //
+    // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:
+    // - A new field is optional: no `required`, and a default that means what older senders meant.
+    // - A field is never removed, renamed or given another type or meaning; it may stop being filled.
+    // - A new enum value is safe only where readers have a default branch, so every switch over a protocol
+    //   enum has one; an enum value is never renumbered or reused.
+    // - A new polymorphic type reads unknown subtypes (IgnoreUnrecognizedTypeDiscriminators or a fallback);
+    //   an unknown subtype inside a known request is answered with ErrorCode.UnsupportedRequest.
+    // - A new request is answered by older servers with ErrorCode.UnsupportedRequest; a client that needs to
+    //   know beforehand checks CoordinatorSessionDTO.Features.
+    // - Permission bits a client does not know are kept, never cleared, when it writes permissions back.
+    // - Ids are numbers: Int32 may widen to Int64, as JSON numbers are the same, but never become strings.
     public const int Current = 4;
 
     /// <summary>The oldest client version the server still serves.</summary>

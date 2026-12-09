@@ -36,6 +36,15 @@ public record OutboundOffer
     /// </summary>
     [ItemCount(0, Limits.RidsMaxCount)]
     public List<string> Rids { get; init; } = [];
+
+    /// <summary>
+    /// The scalability mode the client can encode the stream in (W3C webrtc-svc), like L1T3 for three
+    /// temporal layers, so a viewer can take a lower frame rate; empty for a single layer. A server that
+    /// does not forward layers answers with an empty <see cref="Outbound.ScalabilityMode"/>, and the client
+    /// then sends a single layer.
+    /// </summary>
+    [StringLength(Limits.ScalabilityModeMaxLength), NoControlCharacters]
+    public string ScalabilityMode { get; init; } = "";
 }
 
 /// <summary>A codec of an offered stream, as its rtpmap and fmtp lines say.</summary>

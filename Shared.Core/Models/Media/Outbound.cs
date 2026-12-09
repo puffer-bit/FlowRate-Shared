@@ -27,6 +27,12 @@ public record Outbound
     public uint RtxSSRC { get; init; }
 
     /// <summary>
+    /// The scalability mode the SFU takes the stream in, one the client offered in
+    /// <see cref="OutboundOffer.ScalabilityMode"/>; empty for a single layer, which the client then sends.
+    /// </summary>
+    public string ScalabilityMode { get; init; } = "";
+
+    /// <summary>
     /// Id the SFU reads the transport-wide sequence number of the packets under, and answers with
     /// transport-cc feedback on, as the client offered it; 0 when it gives none.
     /// </summary>
