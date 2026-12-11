@@ -1134,6 +1134,7 @@ Outbound.SourceType: MediaSourceType
 Outbound.TransportCcExtensionId: Int32
 Outbound.UserId: Int32
 OutboundOffer.Codecs: List<OfferedCodec>
+OutboundOffer.H264Profile: H264Profile
 OutboundOffer.HeaderExtensions: List<RtpHeaderExtension>
 OutboundOffer.Mid: String
 OutboundOffer.Rids: List<String>

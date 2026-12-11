@@ -105,8 +105,8 @@ public static class ProtocolVersion
     //    Media of bots on request, without a new version (older servers answer the request with
     //    UnsupportedRequest, older clients ignore the field): HybridSessionSetMediaSubscriptionRequest/Response,
     //    PeerDTO.IsListening and HybridSessionPeerListeningChangedNotification.
-    // 4.1: H.264 High next to Constrained Baseline: H264Profile, Outbound.Profile and Inbound.Profile, the server
-    //    feature h264-high. Older clients read every stream as Constrained Baseline.
+    // 4.1: H.264 High next to Constrained Baseline: H264Profile, OutboundOffer.H264Profile (what the client
+    //    encodes), Outbound.Profile and Inbound.Profile, the server feature h264-high. Older clients read every stream as Constrained Baseline.
     //
     // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:
     // - A new field is optional: no `required`, and a default that means what older senders meant.
