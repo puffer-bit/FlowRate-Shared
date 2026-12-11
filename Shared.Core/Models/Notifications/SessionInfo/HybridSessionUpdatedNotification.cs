@@ -92,7 +92,10 @@ public record HybridSessionPeerPokedNotification(int SessionId, int UserId, int 
 /// A peer started or stopped sending one of its media. A started track goes to each listener with the
 /// <see cref="Inbound"/> to consume; a started screen share or camera is announced to everyone first without one, a
 /// screen share with <see cref="HasAudio"/>. A stop goes to everyone, with who stopped it when it was not the peer itself.
+/// A started picture says its <see cref="Profile"/> (protocol 4.1), so a viewer that cannot decode it knows before
+/// it asks to watch.
 /// </summary>
 public record HybridSessionPeerMediaChangedNotification(int SessionId, int UserId, MediaSourceType Source, bool IsActive,
-    Inbound? Inbound = null, bool HasAudio = false, int? InitiatorUserId = null)
+    Inbound? Inbound = null, bool HasAudio = false, int? InitiatorUserId = null,
+    H264Profile Profile = H264Profile.ConstrainedBaseline)
     : HybridSessionUpdatedNotification;

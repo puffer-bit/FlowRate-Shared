@@ -899,6 +899,7 @@ HybridSessionPeerMediaChangedNotification.HasAudio: Boolean
 HybridSessionPeerMediaChangedNotification.Inbound: Inbound
 HybridSessionPeerMediaChangedNotification.InitiatorUserId: Int32?
 HybridSessionPeerMediaChangedNotification.IsActive: Boolean
+HybridSessionPeerMediaChangedNotification.Profile: H264Profile
 HybridSessionPeerMediaChangedNotification.SessionId: Int32
 HybridSessionPeerMediaChangedNotification.Source: MediaSourceType
 HybridSessionPeerMediaChangedNotification.UserId: Int32
@@ -1154,8 +1155,10 @@ PeerDTO.IsScreenShareActive: Boolean
 PeerDTO.IsSoundMuted: Boolean
 PeerDTO.IsVideoShareActive: Boolean
 PeerDTO.Outbounds: Dictionary<String, Outbound>
+PeerDTO.ScreenShareProfile: H264Profile
 PeerDTO.State: HybridSessionPeerState
 PeerDTO.UserId: Int32
+PeerDTO.VideoShareProfile: H264Profile
 PeerDTO.WatchedScreenShares: List<Int32>
 Permission = enum None=0, Administrator=1, ViewCoordinatorSettings=2, ManageCoordinatorSettings=4, ManageRoles=8, CreateSessions=16, ManageSessions=32, KickMembers=64, BanMembers=128, ApproveMembers=256, ManageMessages=512, ManageUsers=1024, ViewSessions=2048, SendMessages=4096, AttachFiles=8192, JoinSessions=16384, Speak=32768, ShareVideo=65536, PokeMembers=131072, Default=260096, SessionScoped=260608, MoveMembers=262144, ManageBots=524288, All=1048575
 PushDeclineCallRequest.CallId: Guid
