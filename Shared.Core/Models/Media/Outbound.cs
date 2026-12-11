@@ -18,6 +18,12 @@ public record Outbound
     public int Channels { get; init; }
 
     /// <summary>
+    /// The H.264 profile of the stream (protocol 4.1); <see cref="H264Profile.ConstrainedBaseline"/> for
+    /// other codecs and from older servers.
+    /// </summary>
+    public H264Profile Profile { get; init; }
+
+    /// <summary>
     /// Payload type of the stream the client retransmits lost packets of the track on (RFC 4588), one it
     /// offered, or 0 when the track has none and lost packets are not resent.
     /// </summary>

@@ -13,6 +13,12 @@ public record Inbound
     public int Channels { get; init; }
 
     /// <summary>
+    /// The H.264 profile of the stream (protocol 4.1); <see cref="H264Profile.ConstrainedBaseline"/> for
+    /// other codecs and from older servers.
+    /// </summary>
+    public H264Profile Profile { get; init; }
+
+    /// <summary>
     /// The SFU resends lost packets of the track when the client asks with a NACK, on the same SSRC.
     /// </summary>
     public bool IsNackEnabled { get; init; }

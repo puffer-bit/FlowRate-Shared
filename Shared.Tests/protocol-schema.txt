@@ -1,4 +1,4 @@
-version 4
+version 4.1
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -820,6 +820,7 @@ FIDO2LoginOptionsDTO.Challenge: String
 FIDO2LoginOptionsDTO.RpId: String
 FIDO2LoginOptionsDTO.Timeout: Int64
 FIDO2LoginOptionsDTO.UserVerification: String
+H264Profile = enum ConstrainedBaseline=0, High=1
 HeartbeatPingRequest.RequestId: Guid
 HeartbeatPingResponse.RequestId: Guid
 HeartbeatPingResponse.Timestamp: Int64
@@ -1022,6 +1023,7 @@ Inbound.JitterBufferMs: Int32
 Inbound.MediaType: MediaType
 Inbound.MimeType: String
 Inbound.PayloadType: Int32
+Inbound.Profile: H264Profile
 Inbound.SSRC: UInt32
 Inbound.SourceType: MediaSourceType
 Inbound.UserId: Int32
@@ -1123,6 +1125,7 @@ Outbound.IsFecEnabled: Boolean
 Outbound.MediaType: MediaType
 Outbound.MimeType: String
 Outbound.PayloadType: Int32
+Outbound.Profile: H264Profile
 Outbound.RtxPayloadType: Int32
 Outbound.RtxSSRC: UInt32
 Outbound.SSRC: UInt32
