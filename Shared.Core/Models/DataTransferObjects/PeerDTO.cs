@@ -13,6 +13,12 @@ public class PeerDTO
     public bool IsScreenAudioActive { get; set; }
     /// <summary>The camera of the peer is on; everyone who sees the session is told, the track goes to its peers.</summary>
     public bool IsVideoShareActive { get; set; }
+
+    /// <summary>The H.264 profile of the screen share, while there is one (protocol 4.1).</summary>
+    public H264Profile ScreenShareProfile { get; set; }
+
+    /// <summary>The H.264 profile of the camera, while it is on (protocol 4.1).</summary>
+    public H264Profile VideoShareProfile { get; set; }
     /// <summary>
     /// The peer receives media of the session (a voice, a camera, a watched screen share or its sound), as the server
     /// sends it; clients show it on bots only.

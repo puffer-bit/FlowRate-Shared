@@ -38,6 +38,14 @@ public record OutboundOffer
     public List<string> Rids { get; init; } = [];
 
     /// <summary>
+    /// The H.264 profile the client encodes the stream in (protocol 4.1). Its WebRTC engine offers every
+    /// common profile whatever it encodes, so the server takes High only when this asks for it; older
+    /// clients leave it at <see cref="H264Profile.ConstrainedBaseline"/>.
+    /// </summary>
+    [DefinedEnum]
+    public H264Profile H264Profile { get; init; }
+
+    /// <summary>
     /// The scalability mode the client can encode the stream in (W3C webrtc-svc), like L1T3 for three
     /// temporal layers, so a viewer can take a lower frame rate; empty for a single layer. A server that
     /// does not forward layers answers with an empty <see cref="Outbound.ScalabilityMode"/>, and the client

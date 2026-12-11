@@ -105,6 +105,10 @@ public static class ProtocolVersion
     //    Media of bots on request, without a new version (older servers answer the request with
     //    UnsupportedRequest, older clients ignore the field): HybridSessionSetMediaSubscriptionRequest/Response,
     //    PeerDTO.IsListening and HybridSessionPeerListeningChangedNotification.
+    // 4.1: H.264 High next to Constrained Baseline: H264Profile, OutboundOffer.H264Profile (what the client
+    //    encodes), Outbound.Profile and Inbound.Profile,
+    //    HybridSessionPeerMediaChangedNotification.Profile, PeerDTO.ScreenShareProfile and VideoShareProfile, the server
+    //    feature h264-high. Older clients read every stream as Constrained Baseline.
     //
     // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:
     // - A new field is optional: no `required`, and a default that means what older senders meant.
@@ -117,7 +121,17 @@ public static class ProtocolVersion
     //   know beforehand checks CoordinatorSessionDTO.Features.
     // - Permission bits a client does not know are kept, never cleared, when it writes permissions back.
     // - Ids are numbers: Int32 may widen to Int64, as JSON numbers are the same, but never become strings.
+    // Each such change raises Minor and is listed above under its 4.x, so the history reads by version.
     public const int Current = 4;
+
+    /// <summary>
+    /// The minor version of <see cref="Current"/>: raised by changes older readers still understand. Only for
+    /// people and logs; it is not sent and never decides whether a client is served.
+    /// </summary>
+    public const int Minor = 1;
+
+    /// <summary>The version as people read it, like 4.1.</summary>
+    public static string Display => $"{Current}.{Minor}";
 
     /// <summary>The oldest client version the server still serves.</summary>
     public const int MinSupported = 4;
