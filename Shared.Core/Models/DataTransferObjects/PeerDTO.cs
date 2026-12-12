@@ -1,4 +1,5 @@
 using Shared.Enums;
+using Shared.Enums.WebRTC;
 using Shared.Models.Media;
 
 namespace Shared.Models.DataTransferObjects;
@@ -25,6 +26,11 @@ public class PeerDTO
 
     /// <summary>How the camera is sent, while it is on (protocol 4.2); null from older servers.</summary>
     public VideoStreamInfo? VideoShareStream { get; set; }
+
+    /// <summary>
+    /// The video codecs the device of the peer decodes (protocol 4.2), as it told on joining; null when not known.
+    /// </summary>
+    public List<WebRTCVideoCodecs>? DecodedCodecs { get; init; }
 
     /// <summary>
     /// The peer receives media of the session (a voice, a camera, a watched screen share or its sound), as the server

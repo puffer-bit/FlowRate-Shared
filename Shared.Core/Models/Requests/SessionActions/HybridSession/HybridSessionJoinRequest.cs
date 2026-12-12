@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Shared.Enums.WebRTC;
 using Shared.Models.Responses.SessionActions.HybridSession;
 using Shared.Models.Media.Transport;
 using Shared.Validation;
@@ -22,6 +23,13 @@ public record HybridSessionJoinRequest(
     /// to it at once. Lasts until the next join.
     /// </summary>
     public bool IsCameraOnDemand { get; init; }
+
+    /// <summary>
+    /// The video codecs the device of the client decodes (protocol 4.2), for those who choose what to send; null, as
+    /// from older clients, when it does not tell. Lasts until the next join.
+    /// </summary>
+    [ItemCount(0, Limits.DecodedCodecsMaxCount)]
+    public List<WebRTCVideoCodecs>? DecodedCodecs { get; init; }
 
     public HybridSessionJoinResponse ToResponse(TransportData? transportData = null)
         => new(RequestId, transportData);

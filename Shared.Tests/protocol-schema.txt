@@ -858,6 +858,7 @@ HybridSessionDTO.SessionType: SessionType
 HybridSessionDTO.State: HybridSessionNodeState
 HybridSessionDeletedNotification.SessionId: Int32
 HybridSessionJoinRequest.ClientEpoch: String
+HybridSessionJoinRequest.DecodedCodecs: List<WebRTCVideoCodecs>
 HybridSessionJoinRequest.IsCameraOnDemand: Boolean
 HybridSessionJoinRequest.RequestId: Guid
 HybridSessionJoinRequest.SessionId: Int32
@@ -1152,6 +1153,7 @@ OutboundStreamSettings.IsFecEnabled: Boolean
 OutboundStreamSettings.IsRtxEnabled: Boolean
 OutboundStreamSettings.VideoCodec: WebRTCVideoCodecs
 PeerDTO.AfkMessage: String
+PeerDTO.DecodedCodecs: List<WebRTCVideoCodecs>
 PeerDTO.Inbounds: Dictionary<String, Inbound>
 PeerDTO.IsAfk: Boolean
 PeerDTO.IsApproved: Boolean

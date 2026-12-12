@@ -113,7 +113,8 @@ public static class ProtocolVersion
     //    HybridSessionPeerMediaChangedNotification.Stream and PeerDTO.ScreenShareStream and VideoShareStream, the
     //    server feature stream-settings. Cameras on request: HybridSessionJoinRequest.IsCameraOnDemand,
     //    HybridSessionSetScreenShareWatchRequest.Source, the server feature camera-on-demand. Older clients get the
-    //    settings of the session and every camera.
+    //    settings of the session and every camera. What the devices decode: HybridSessionJoinRequest.DecodedCodecs and
+    //    PeerDTO.DecodedCodecs.
     //
     // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:
     // - A new field is optional: no `required`, and a default that means what older senders meant.

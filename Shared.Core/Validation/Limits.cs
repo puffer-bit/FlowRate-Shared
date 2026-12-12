@@ -51,6 +51,7 @@ public static class Limits
     public const int MidMaxLength = 32;
     public const int FormatParametersMaxLength = 512;
     public const int OfferedCodecsMaxCount = 32;
+    public const int DecodedCodecsMaxCount = 16;
     public const int OfferedHeaderExtensionsMaxCount = 16;
     public const int RidsMaxCount = 4;
     public const int ScalabilityModeMaxLength = 16;
