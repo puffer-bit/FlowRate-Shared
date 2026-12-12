@@ -860,6 +860,7 @@ HybridSessionDeletedNotification.SessionId: Int32
 HybridSessionJoinRequest.ClientEpoch: String
 HybridSessionJoinRequest.DecodedCodecs: List<WebRTCVideoCodecs>
 HybridSessionJoinRequest.IsCameraOnDemand: Boolean
+HybridSessionJoinRequest.ReceiveSettings: InboundStreamSettings
 HybridSessionJoinRequest.RequestId: Guid
 HybridSessionJoinRequest.SessionId: Int32
 HybridSessionJoinResponse.RequestId: Guid
@@ -1034,6 +1035,8 @@ Inbound.Profile: H264Profile
 Inbound.SSRC: UInt32
 Inbound.SourceType: MediaSourceType
 Inbound.UserId: Int32
+InboundStreamSettings.IsAudioNackEnabled: Boolean
+InboundStreamSettings.IsVideoNackEnabled: Boolean
 KickFromSessionRequest.Reason: String
 KickFromSessionRequest.RequestId: Guid
 KickFromSessionRequest.SessionId: Int32
@@ -1149,10 +1152,10 @@ OutboundOffer.RtxSSRC: UInt32
 OutboundOffer.SSRC: UInt32
 OutboundOffer.ScalabilityMode: String
 OutboundOffer.Settings: OutboundStreamSettings
-OutboundStreamSettings.FecLossPercent: Int32
 OutboundStreamSettings.IsDtxEnabled: Boolean
 OutboundStreamSettings.IsFecEnabled: Boolean
 OutboundStreamSettings.IsRtxEnabled: Boolean
+OutboundStreamSettings.KeyFrameRequestDelayMs: Int32
 OutboundStreamSettings.VideoCodec: WebRTCVideoCodecs
 PeerDTO.AfkMessage: String
 PeerDTO.DecodedCodecs: List<WebRTCVideoCodecs>

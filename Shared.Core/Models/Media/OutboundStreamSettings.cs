@@ -17,12 +17,12 @@ public record OutboundStreamSettings : IValidatableObject
     /// <summary>The client resends lost packets of a video stream, so the SFU asks for them.</summary>
     public bool IsRtxEnabled { get; init; } = true;
 
+    /// <summary>How long the SFU waits before passing on another keyframe request of a video stream.</summary>
+    [Range(Limits.KeyFrameRequestDelayMinMs, Limits.KeyFrameRequestDelayMaxMs)]
+    public int KeyFrameRequestDelayMs { get; init; } = 1000;
+
     /// <summary>An Opus stream carries a copy of the previous packet in each one (in-band FEC).</summary>
     public bool IsFecEnabled { get; init; } = true;
-
-    /// <summary>The loss, in percent, the Opus encoder prepares its FEC for.</summary>
-    [Range(0, 100)]
-    public int FecLossPercent { get; init; } = 10;
 
     /// <summary>An Opus stream sends next to nothing while silent.</summary>
     public bool IsDtxEnabled { get; init; }

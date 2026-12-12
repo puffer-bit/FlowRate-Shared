@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Shared.Enums.WebRTC;
 using Shared.Models.Responses.SessionActions.HybridSession;
+using Shared.Models.Media;
 using Shared.Models.Media.Transport;
 using Shared.Validation;
 
@@ -30,6 +31,12 @@ public record HybridSessionJoinRequest(
     /// </summary>
     [ItemCount(0, Limits.DecodedCodecsMaxCount)]
     public List<WebRTCVideoCodecs>? DecodedCodecs { get; init; }
+
+    /// <summary>
+    /// How the streams of the others are sent to the client (protocol 4.2); null, as from older clients, leaves the
+    /// usual. Lasts until the next join.
+    /// </summary>
+    public InboundStreamSettings? ReceiveSettings { get; init; }
 
     public HybridSessionJoinResponse ToResponse(TransportData? transportData = null)
         => new(RequestId, transportData);

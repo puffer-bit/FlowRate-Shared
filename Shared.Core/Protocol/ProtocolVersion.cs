@@ -114,7 +114,7 @@ public static class ProtocolVersion
     //    server feature stream-settings. Cameras on request: HybridSessionJoinRequest.IsCameraOnDemand,
     //    HybridSessionSetScreenShareWatchRequest.Source, the server feature camera-on-demand. Older clients get the
     //    settings of the session and every camera. What the devices decode: HybridSessionJoinRequest.DecodedCodecs and
-    //    PeerDTO.DecodedCodecs. A screen share that only starts again: IsRestarting of
+    //    PeerDTO.DecodedCodecs. How a client receives: HybridSessionJoinRequest.ReceiveSettings. A screen share that only starts again: IsRestarting of
     //    HybridSessionStopScreenShareRequest and HybridSessionPeerMediaChangedNotification.
     //
     // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:

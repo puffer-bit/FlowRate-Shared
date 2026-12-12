@@ -63,7 +63,7 @@ public sealed class ClientOfferProtocolTests
         Assert.False(MessageValidator.TryValidate(new HybridSessionStartVideoRequest(7,
             offer with { Settings = new OutboundStreamSettings { VideoCodec = WebRTCVideoCodecs.H265 } }), out _));
         Assert.False(MessageValidator.TryValidate(new HybridSessionStartVideoRequest(7,
-            offer with { Settings = new OutboundStreamSettings { FecLossPercent = 101 } }), out _));
+            offer with { Settings = new OutboundStreamSettings { KeyFrameRequestDelayMs = 10_001 } }), out _));
     }
 
     [Fact]
