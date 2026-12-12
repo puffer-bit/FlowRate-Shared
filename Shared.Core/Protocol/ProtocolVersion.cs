@@ -109,6 +109,11 @@ public static class ProtocolVersion
     //    encodes), Outbound.Profile and Inbound.Profile,
     //    HybridSessionPeerMediaChangedNotification.Profile, PeerDTO.ScreenShareProfile and VideoShareProfile, the server
     //    feature h264-high. Older clients read every stream as Constrained Baseline.
+    // 4.2: media settings of a stream instead of the session: OutboundOffer.Settings, VideoStreamInfo in
+    //    HybridSessionPeerMediaChangedNotification.Stream and PeerDTO.ScreenShareStream and VideoShareStream, the
+    //    server feature stream-settings. Cameras on request: HybridSessionJoinRequest.IsCameraOnDemand,
+    //    HybridSessionSetScreenShareWatchRequest.Source, the server feature camera-on-demand. Older clients get the
+    //    settings of the session and every camera.
     //
     // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:
     // - A new field is optional: no `required`, and a default that means what older senders meant.
@@ -128,7 +133,7 @@ public static class ProtocolVersion
     /// The minor version of <see cref="Current"/>: raised by changes older readers still understand. Only for
     /// people and logs; it is not sent and never decides whether a client is served.
     /// </summary>
-    public const int Minor = 1;
+    public const int Minor = 2;
 
     /// <summary>The version as people read it, like 4.1.</summary>
     public static string Display => $"{Current}.{Minor}";

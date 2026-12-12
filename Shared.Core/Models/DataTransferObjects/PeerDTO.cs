@@ -19,6 +19,13 @@ public class PeerDTO
 
     /// <summary>The H.264 profile of the camera, while it is on (protocol 4.1).</summary>
     public H264Profile VideoShareProfile { get; set; }
+
+    /// <summary>How the screen share is sent, while there is one (protocol 4.2); null from older servers.</summary>
+    public VideoStreamInfo? ScreenShareStream { get; set; }
+
+    /// <summary>How the camera is sent, while it is on (protocol 4.2); null from older servers.</summary>
+    public VideoStreamInfo? VideoShareStream { get; set; }
+
     /// <summary>
     /// The peer receives media of the session (a voice, a camera, a watched screen share or its sound), as the server
     /// sends it; clients show it on bots only.

@@ -16,6 +16,13 @@ public record HybridSessionJoinRequest(
     [StringLength(Limits.ClientEpochMaxLength), GuidString]
     public string? ClientEpoch { get; init; }
 
+    /// <summary>
+    /// The client asks for each camera it wants (protocol 4.2), with
+    /// <see cref="HybridSessionSetScreenShareWatchRequest"/>; without it, as from older clients, every camera is sent
+    /// to it at once. Lasts until the next join.
+    /// </summary>
+    public bool IsCameraOnDemand { get; init; }
+
     public HybridSessionJoinResponse ToResponse(TransportData? transportData = null)
         => new(RequestId, transportData);
 }

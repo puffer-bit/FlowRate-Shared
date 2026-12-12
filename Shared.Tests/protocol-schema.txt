@@ -1,4 +1,4 @@
-version 4.1
+version 4.2
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -858,6 +858,7 @@ HybridSessionDTO.SessionType: SessionType
 HybridSessionDTO.State: HybridSessionNodeState
 HybridSessionDeletedNotification.SessionId: Int32
 HybridSessionJoinRequest.ClientEpoch: String
+HybridSessionJoinRequest.IsCameraOnDemand: Boolean
 HybridSessionJoinRequest.RequestId: Guid
 HybridSessionJoinRequest.SessionId: Int32
 HybridSessionJoinResponse.RequestId: Guid
@@ -902,6 +903,7 @@ HybridSessionPeerMediaChangedNotification.IsActive: Boolean
 HybridSessionPeerMediaChangedNotification.Profile: H264Profile
 HybridSessionPeerMediaChangedNotification.SessionId: Int32
 HybridSessionPeerMediaChangedNotification.Source: MediaSourceType
+HybridSessionPeerMediaChangedNotification.Stream: VideoStreamInfo
 HybridSessionPeerMediaChangedNotification.UserId: Int32
 HybridSessionPeerMicrophoneMuteChangedNotification.InitiatorUserId: Int32?
 HybridSessionPeerMicrophoneMuteChangedNotification.IsMuted: Boolean
@@ -971,6 +973,7 @@ HybridSessionSetScreenShareWatchRequest.IsWatching: Boolean
 HybridSessionSetScreenShareWatchRequest.RequestId: Guid
 HybridSessionSetScreenShareWatchRequest.SessionId: Int32
 HybridSessionSetScreenShareWatchRequest.SharerUserId: Int32
+HybridSessionSetScreenShareWatchRequest.Source: MediaSourceType
 HybridSessionSetScreenShareWatchResponse.AudioInbound: Inbound
 HybridSessionSetScreenShareWatchResponse.Inbound: Inbound
 HybridSessionSetScreenShareWatchResponse.IsWatching: Boolean
@@ -1142,6 +1145,12 @@ OutboundOffer.Rids: List<String>
 OutboundOffer.RtxSSRC: UInt32
 OutboundOffer.SSRC: UInt32
 OutboundOffer.ScalabilityMode: String
+OutboundOffer.Settings: OutboundStreamSettings
+OutboundStreamSettings.FecLossPercent: Int32
+OutboundStreamSettings.IsDtxEnabled: Boolean
+OutboundStreamSettings.IsFecEnabled: Boolean
+OutboundStreamSettings.IsRtxEnabled: Boolean
+OutboundStreamSettings.VideoCodec: WebRTCVideoCodecs
 PeerDTO.AfkMessage: String
 PeerDTO.Inbounds: Dictionary<String, Inbound>
 PeerDTO.IsAfk: Boolean
@@ -1156,9 +1165,11 @@ PeerDTO.IsSoundMuted: Boolean
 PeerDTO.IsVideoShareActive: Boolean
 PeerDTO.Outbounds: Dictionary<String, Outbound>
 PeerDTO.ScreenShareProfile: H264Profile
+PeerDTO.ScreenShareStream: VideoStreamInfo
 PeerDTO.State: HybridSessionPeerState
 PeerDTO.UserId: Int32
 PeerDTO.VideoShareProfile: H264Profile
+PeerDTO.VideoShareStream: VideoStreamInfo
 PeerDTO.WatchedScreenShares: List<Int32>
 Permission = enum None=0, Administrator=1, ViewCoordinatorSettings=2, ManageCoordinatorSettings=4, ManageRoles=8, CreateSessions=16, ManageSessions=32, KickMembers=64, BanMembers=128, ApproveMembers=256, ManageMessages=512, ManageUsers=1024, ViewSessions=2048, SendMessages=4096, AttachFiles=8192, JoinSessions=16384, Speak=32768, ShareVideo=65536, PokeMembers=131072, Default=260096, SessionScoped=260608, MoveMembers=262144, ManageBots=524288, All=1048575
 PushDeclineCallRequest.CallId: Guid
@@ -1343,6 +1354,9 @@ UserTwoFactorSetupResponse.Secret: String
 UserTwoFactorSetupResponse.Uri: String
 UsernameLoginDTO.NewDevice: NewDeviceDTO
 UsernameLoginDTO.Username: String
+VideoStreamInfo.Codec: WebRTCVideoCodecs
+VideoStreamInfo.IsRtxEnabled: Boolean
+VideoStreamInfo.Profile: H264Profile
 WebRTCAudioCodecs = enum Undefined=0, Opus=1, G711=2, PCM=3
 WebRTCEngine = enum Undefined=0, SIPSorcery=1, GStreamer=2, Mediasoup=3
 WebRTCVideoCodecs = enum Undefined=0, H264=1, H265=2, VP8=3, VP9=4, AV1=5
