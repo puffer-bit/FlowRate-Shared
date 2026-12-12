@@ -901,6 +901,7 @@ HybridSessionPeerMediaChangedNotification.HasAudio: Boolean
 HybridSessionPeerMediaChangedNotification.Inbound: Inbound
 HybridSessionPeerMediaChangedNotification.InitiatorUserId: Int32?
 HybridSessionPeerMediaChangedNotification.IsActive: Boolean
+HybridSessionPeerMediaChangedNotification.IsRestarting: Boolean
 HybridSessionPeerMediaChangedNotification.Profile: H264Profile
 HybridSessionPeerMediaChangedNotification.SessionId: Int32
 HybridSessionPeerMediaChangedNotification.Source: MediaSourceType
@@ -1004,6 +1005,7 @@ HybridSessionStartVoiceResponse.Outbound: Outbound
 HybridSessionStartVoiceResponse.RequestId: Guid
 HybridSessionStateChangedNotification.SessionId: Int32
 HybridSessionStateChangedNotification.State: HybridSessionNodeState
+HybridSessionStopScreenShareRequest.IsRestarting: Boolean
 HybridSessionStopScreenShareRequest.RequestId: Guid
 HybridSessionStopScreenShareRequest.SessionId: Int32
 HybridSessionStopScreenShareResponse.RequestId: Guid
