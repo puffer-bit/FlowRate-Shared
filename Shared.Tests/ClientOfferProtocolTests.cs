@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Shared.Enums.WebRTC;
 using Shared.Models;
 using Shared.Models.Media;
 using Shared.Models.Requests.SessionActions.HybridSession;
@@ -45,6 +46,34 @@ public sealed class ClientOfferProtocolTests
         Assert.Equal(3, decoded.Offer.HeaderExtensions[0].Id);
         Assert.Equal("audio/opus", decoded.AudioOffer!.Codecs[0].MimeType);
         Assert.Empty(decoded.Offer.Rids);
+    }
+
+    [Fact]
+    public void StreamSettingsRoundTripAndAreValidated()
+    {
+        var offer = Offer() with { Settings = new OutboundStreamSettings { VideoCodec = WebRTCVideoCodecs.AV1, IsRtxEnabled = false } };
+        BaseMessage request = new HybridSessionStartVideoRequest(7, offer);
+
+        var json = JsonSerializer.Serialize(request, ProtocolJsonContext.Default.BaseMessage);
+        var decoded = Assert.IsType<HybridSessionStartVideoRequest>(
+            JsonSerializer.Deserialize(json, ProtocolJsonContext.Default.BaseMessage));
+
+        Assert.Equal(offer.Settings, decoded.Offer.Settings);
+        Assert.True(MessageValidator.TryValidate(request, out _));
+        Assert.False(MessageValidator.TryValidate(new HybridSessionStartVideoRequest(7,
+            offer with { Settings = new OutboundStreamSettings { VideoCodec = WebRTCVideoCodecs.H265 } }), out _));
+        Assert.False(MessageValidator.TryValidate(new HybridSessionStartVideoRequest(7,
+            offer with { Settings = new OutboundStreamSettings { KeyFrameRequestDelayMs = 10_001 } }), out _));
+    }
+
+    [Fact]
+    public void AWatchRequestOfAnOlderClientIsOfTheScreen()
+    {
+        const string json = """{"$type":"HybridSessionSetScreenShareWatchRequest","SessionId":7,"SharerUserId":2,"IsWatching":true}""";
+        var decoded = Assert.IsType<HybridSessionSetScreenShareWatchRequest>(
+            JsonSerializer.Deserialize(json, ProtocolJsonContext.Default.BaseMessage));
+
+        Assert.Equal(MediaSourceType.Screen, decoded.Source);
     }
 
     [Fact]

@@ -10,6 +10,8 @@ namespace Shared.Models.DataTransferObjects;
 /// The defaults are what the client and the SFU use when nothing else is said.
 /// </summary>
 /// <remarks>
+/// Since protocol 4.2 those who send and receive choose it themselves (OutboundStreamSettings, InboundStreamSettings),
+/// and the server only sends these defaults to older clients and ignores the ones it is given.
 /// A change applies to the tracks started after it; the ones running keep what they started with.
 /// Audio NACK repairs only the way from the SFU to the listeners: the SFU has no RTX stream to
 /// take repaired audio from its sender on.

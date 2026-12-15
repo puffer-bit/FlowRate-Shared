@@ -131,7 +131,7 @@ public class ProtocolSchemaTests
             }
         }
 
-        return $"version {ProtocolVersion.Current}\n" + string.Join("\n", lines) + "\n";
+        return $"version {ProtocolVersion.Display}\n" + string.Join("\n", lines) + "\n";
     }
 
     private static string NameOf(Type type)

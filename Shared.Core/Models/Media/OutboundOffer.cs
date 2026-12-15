@@ -6,8 +6,8 @@ namespace Shared.Models.Media;
 /// <summary>
 /// A stream a client offers to send, read from its own offer: the client sends first, so the SSRCs, the
 /// payload types and the ids of the header extensions are those of its WebRTC engine, and the SFU takes
-/// them as they are. The server picks the codec out of <see cref="Codecs"/> by the media settings of the
-/// session, and answers with the <see cref="Outbound"/> it created.
+/// them as they are. The server picks the codec out of <see cref="Codecs"/> by its <see cref="Settings"/>
+/// or the media settings of the session, and answers with the <see cref="Outbound"/> it created.
 /// </summary>
 public record OutboundOffer
 {
@@ -38,6 +38,14 @@ public record OutboundOffer
     public List<string> Rids { get; init; } = [];
 
     /// <summary>
+    /// The H.264 profile the client encodes the stream in (protocol 4.1). Its WebRTC engine offers every
+    /// common profile whatever it encodes, so the server takes High only when this asks for it; older
+    /// clients leave it at <see cref="H264Profile.ConstrainedBaseline"/>.
+    /// </summary>
+    [DefinedEnum]
+    public H264Profile H264Profile { get; init; }
+
+    /// <summary>
     /// The scalability mode the client can encode the stream in (W3C webrtc-svc), like L1T3 for three
     /// temporal layers, so a viewer can take a lower frame rate; empty for a single layer. A server that
     /// does not forward layers answers with an empty <see cref="Outbound.ScalabilityMode"/>, and the client
@@ -45,6 +53,12 @@ public record OutboundOffer
     /// </summary>
     [StringLength(Limits.ScalabilityModeMaxLength), NoControlCharacters]
     public string ScalabilityMode { get; init; } = "";
+
+    /// <summary>
+    /// How the client wants the stream sent (protocol 4.2); null, as from older clients, for the media settings of
+    /// the session.
+    /// </summary>
+    public OutboundStreamSettings? Settings { get; init; }
 }
 
 /// <summary>A codec of an offered stream, as its rtpmap and fmtp lines say.</summary>

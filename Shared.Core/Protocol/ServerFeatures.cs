@@ -7,5 +7,22 @@ namespace Shared.Protocol;
 public static class ServerFeatures
 {
     /// <summary>Every feature this build of Shared knows of; the server sends those it serves.</summary>
-    public static IReadOnlyList<string> All { get; } = [];
+    public static IReadOnlyList<string> All { get; } = [H264High, StreamSettings, CameraOnDemand];
+
+    /// <summary>
+    /// The SFU takes H.264 High streams next to Constrained Baseline and fills Outbound/Inbound.Profile
+    /// (protocol 4.1). Without it a client offers Constrained Baseline only.
+    /// </summary>
+    public const string H264High = "h264-high";
+
+    /// <summary>
+    /// The server sends a stream by OutboundOffer.Settings rather than by the settings of the session, and tells
+    /// of each picture how it is sent (protocol 4.2).
+    /// </summary>
+    public const string StreamSettings = "stream-settings";
+
+    /// <summary>
+    /// A client that joins with IsCameraOnDemand receives only the cameras it asks for (protocol 4.2).
+    /// </summary>
+    public const string CameraOnDemand = "camera-on-demand";
 }

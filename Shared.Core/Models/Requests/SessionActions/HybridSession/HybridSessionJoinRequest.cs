@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
+using Shared.Enums.WebRTC;
 using Shared.Models.Responses.SessionActions.HybridSession;
+using Shared.Models.Media;
 using Shared.Models.Media.Transport;
 using Shared.Validation;
 
@@ -15,6 +17,26 @@ public record HybridSessionJoinRequest(
     /// </summary>
     [StringLength(Limits.ClientEpochMaxLength), GuidString]
     public string? ClientEpoch { get; init; }
+
+    /// <summary>
+    /// The client asks for each camera it wants (protocol 4.2), with
+    /// <see cref="HybridSessionSetScreenShareWatchRequest"/>; without it, as from older clients, every camera is sent
+    /// to it at once. Lasts until the next join.
+    /// </summary>
+    public bool IsCameraOnDemand { get; init; }
+
+    /// <summary>
+    /// The video codecs the device of the client decodes (protocol 4.2), for those who choose what to send; null, as
+    /// from older clients, when it does not tell. Lasts until the next join.
+    /// </summary>
+    [ItemCount(0, Limits.DecodedCodecsMaxCount)]
+    public List<WebRTCVideoCodecs>? DecodedCodecs { get; init; }
+
+    /// <summary>
+    /// How the streams of the others are sent to the client (protocol 4.2); null, as from older clients, leaves the
+    /// usual. Lasts until the next join.
+    /// </summary>
+    public InboundStreamSettings? ReceiveSettings { get; init; }
 
     public HybridSessionJoinResponse ToResponse(TransportData? transportData = null)
         => new(RequestId, transportData);
