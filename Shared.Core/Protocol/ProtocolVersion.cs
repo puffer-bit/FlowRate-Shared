@@ -116,6 +116,10 @@ public static class ProtocolVersion
     //    settings of the session and every camera. What the devices decode: HybridSessionJoinRequest.DecodedCodecs and
     //    PeerDTO.DecodedCodecs. How a client receives: HybridSessionJoinRequest.ReceiveSettings. A screen share that only starts again: IsRestarting of
     //    HybridSessionStopScreenShareRequest and HybridSessionPeerMediaChangedNotification.
+    // 4.3: the login of protocol 3 is gone: LoginMethodDTO "Legacy" (LegacyLoginDTO) is removed with
+    //    Limits.UserIdentityMaxLength and SessionTokenMaxLength; a server answers it with UnsupportedRequest. A login
+    //    by a username without an account or without factors asks for a password like any other and fails, so
+    //    ErrorCode.LoginFactorsMissing is no longer sent there.
     //
     // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:
     // - A new field is optional: no `required`, and a default that means what older senders meant.
@@ -135,7 +139,7 @@ public static class ProtocolVersion
     /// The minor version of <see cref="Current"/>: raised by changes older readers still understand. Only for
     /// people and logs; it is not sent and never decides whether a client is served.
     /// </summary>
-    public const int Minor = 2;
+    public const int Minor = 3;
 
     /// <summary>The version as people read it, like 4.1.</summary>
     public static string Display => $"{Current}.{Minor}";
