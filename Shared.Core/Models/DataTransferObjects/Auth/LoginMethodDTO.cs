@@ -14,7 +14,6 @@ namespace Shared.Models.DataTransferObjects;
 [JsonDerivedType(typeof(RecoveryLoginDTO), typeDiscriminator: "Recovery")]
 [JsonDerivedType(typeof(UsernameLoginDTO), typeDiscriminator: "Username")]
 [JsonDerivedType(typeof(LoginCodeLoginDTO), typeDiscriminator: "LoginCode")]
-[JsonDerivedType(typeof(LegacyLoginDTO), typeDiscriminator: "Legacy")]
 public abstract record LoginMethodDTO;
 
 /// <summary>A device of the account: <paramref name="Signature"/> signs <see cref="Auth.LoginSignature"/> of the challenge.</summary>
@@ -45,16 +44,6 @@ public record UsernameLoginDTO(
 public record LoginCodeLoginDTO(
     [property: Required] NewDeviceDTO NewDevice,
     [property: Required, StringLength(Limits.LoginCodeMaxLength), NoControlCharacters] string Code) : LoginMethodDTO;
-
-/// <summary>
-/// The identity a client kept before devices, with its session token when it had one. The account gets the device
-/// and the recovery keys, and the identity stops working. A token the server still knows skips the second stage.
-/// </summary>
-public record LegacyLoginDTO(
-    [property: Required] NewDeviceDTO NewDevice,
-    [property: Required, StringLength(Limits.UserIdentityMaxLength), NoControlCharacters] string UserIdentity,
-    [property: StringLength(Limits.SessionTokenMaxLength), NoControlCharacters] string? SessionToken,
-    [property: Required] RecoveryKeysDTO Keys) : LoginMethodDTO;
 
 /// <summary>The key of a device being added to an account.</summary>
 /// <param name="PublicKey">P-256, SubjectPublicKeyInfo DER, base64url.</param>

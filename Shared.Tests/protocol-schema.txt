@@ -1,4 +1,4 @@
-version 4.2
+version 4.3
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -1052,10 +1052,6 @@ LeaveSessionRequest.RequestId: Guid
 LeaveSessionRequest.SessionId: Int32
 LeaveSessionResponse.RequestId: Guid
 LeaveSessionResponse.SessionId: Int32
-LegacyLoginDTO.Keys: RecoveryKeysDTO
-LegacyLoginDTO.NewDevice: NewDeviceDTO
-LegacyLoginDTO.SessionToken: String
-LegacyLoginDTO.UserIdentity: String
 LoginChallengeRequest.RequestId: Guid
 LoginChallengeResponse.CoordinatorId: String
 LoginChallengeResponse.Nonce: String
@@ -1064,7 +1060,6 @@ LoginCodeLoginDTO.Code: String
 LoginCodeLoginDTO.NewDevice: NewDeviceDTO
 LoginFactor = enum Passkey=0, TwoFactor=1, Password=2
 LoginMethodDTO <- "Device": DeviceLoginDTO
-LoginMethodDTO <- "Legacy": LegacyLoginDTO
 LoginMethodDTO <- "LoginCode": LoginCodeLoginDTO
 LoginMethodDTO <- "Recovery": RecoveryLoginDTO
 LoginMethodDTO <- "Register": RegisterLoginDTO

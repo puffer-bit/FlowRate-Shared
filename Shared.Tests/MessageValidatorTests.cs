@@ -90,8 +90,6 @@ public class MessageValidatorTests
             new LoginRequest(null, new RecoveryLoginDTO(new NewDeviceDTO(Key, IsTemporary: true), Key, new string('s', 86))),
             new LoginRequest(null, new UsernameLoginDTO(new NewDeviceDTO(Key), "alice")),
             new LoginRequest(null, new LoginCodeLoginDTO(new NewDeviceDTO(Key), "ABCD-EFGH-JKMN")),
-            new LoginRequest(null, new LegacyLoginDTO(new NewDeviceDTO(Key), "#" + Guid.NewGuid(), new string('t', 43),
-                new RecoveryKeysDTO(Key, Key))),
             new LoginProofRequest("secret", "123456"),
             new DeviceLinkStartRequest(null, new NewDeviceDTO(Key)),
             new AccountDevicesRequest(),
@@ -173,8 +171,6 @@ public class MessageValidatorTests
 
     public static TheoryData<object, string> InvalidRequests() => new()
     {
-        { new LoginRequest(null, new LegacyLoginDTO(new NewDeviceDTO(Key), new string('a', Limits.UserIdentityMaxLength + 1), null, new RecoveryKeysDTO(Key, Key))), "UserIdentity" },
-        { new LoginRequest(null, new LegacyLoginDTO(new NewDeviceDTO(Key), "alice", new string('t', Limits.SessionTokenMaxLength + 1), new RecoveryKeysDTO(Key, Key))), "SessionToken" },
         { new LoginRequest(null, new DeviceLoginDTO(Guid.Empty, "sig")), "DeviceId" },
         { new LoginRequest(null, new DeviceLoginDTO(Guid.NewGuid(), new string('s', Limits.SignatureMaxLength + 1))), "Signature" },
         { new LoginRequest(null, new UsernameLoginDTO(new NewDeviceDTO(new string('k', Limits.PublicKeyMaxLength + 1)), "alice")), "PublicKey" },
