@@ -38,6 +38,13 @@ public record HybridSessionJoinRequest(
     /// </summary>
     public InboundStreamSettings? ReceiveSettings { get; init; }
 
+    /// <summary>
+    /// The client keeps its media when the connection to the server is lost and returns with
+    /// <see cref="HybridSessionResumeRequest"/> (protocol 4.4), so its place is kept for a while; needs
+    /// <see cref="ClientEpoch"/>. Lasts until the next join.
+    /// </summary>
+    public bool IsResumable { get; init; }
+
     public HybridSessionJoinResponse ToResponse(TransportData? transportData = null)
         => new(RequestId, transportData);
 }

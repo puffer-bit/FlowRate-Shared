@@ -41,6 +41,11 @@ public class PeerDTO
     public bool IsSoundMuted { get; set; }
     public bool IsAfk { get; set; }
     public HybridSessionPeerState State { get; set; }
+
+    /// <summary>
+    /// The user lost the connection to the server and the place is kept for them (protocol 4.4); their media may go on.
+    /// </summary>
+    public bool IsReconnecting { get; set; }
     public string? AfkMessage { get; set; }
     /// <summary>The users whose screen share this peer watches.</summary>
     public List<int> WatchedScreenShares { get; init; } = new();
