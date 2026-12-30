@@ -1081,6 +1081,7 @@ LoginProofRequest.Password: String
 LoginProofRequest.RequestId: Guid
 LoginProofRequest.TwoFactorCode: String
 LoginRequest.Device: DeviceInfoDTO
+LoginRequest.IsReturning: Boolean
 LoginRequest.Method: LoginMethodDTO
 LoginRequest.RequestId: Guid
 LoginRequest.ServerPassword: String

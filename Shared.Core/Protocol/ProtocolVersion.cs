@@ -123,6 +123,7 @@ public static class ProtocolVersion
     // 4.4: the voice outlives the connection to the server: HybridSessionJoinRequest.IsResumable,
     //    HybridSessionResumeRequest/Response, IsReconnecting of PeerDTO and HybridSessionPeerStateChangedNotification,
     //    the server feature session-resume. Older clients are taken out of the session at once, as before.
+    //    LoginRequest.IsReturning tells a client that reconnects from one started anew.
     //
     // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:
     // - A new field is optional: no `required`, and a default that means what older senders meant.
