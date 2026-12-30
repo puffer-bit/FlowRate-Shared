@@ -276,6 +276,7 @@ Once logged in, the client sets up the sender's own login with the `User*` reque
 | `UserPasskeyRegisterRequest` | Registers the passkey made for those options (`RegistrationResponseJSON`) |
 | `UserPasskeyDeleteRequest` | Removes a passkey |
 | `UserRecoveryKeyResetRequest` | Replaces the recovery keys with those of a new phrase (answered `UserRecoveryKeyResetResponse`); the devices stay |
+| `UserDeleteAccountRequest` | Deletes the account with its devices, logins, roles and avatar (answered `UserDeleteAccountResponse`); the messages stay, from a deleted user. The server then closes every connection of the user. Only with the server feature `account-deletion` |
 
 Every request that changes something or starts a setup carries `UserSecurityProofDTO`: the current
 password and one-time code, each when the user has it. A missing or wrong proof is answered

@@ -98,6 +98,8 @@ public class MessageValidatorTests
             new DeviceLinkInfoRequest("ABCD-EFGH"),
             new DeviceLinkApproveRequest("ABCD-EFGH", true),
             new UserRecoveryKeyResetRequest(new UserSecurityProofDTO("secret", null), new RecoveryKeysDTO(Key, Key)),
+            new UserDeleteAccountRequest(null),
+            new UserDeleteAccountRequest(new UserSecurityProofDTO("secret", "123456")),
             new UserSecurityInfoRequest(),
             new UserSetPasswordRequest(new UserSecurityProofDTO("old secret", "123456"), "new secret"),
             new UserSetPasswordRequest(null, null),

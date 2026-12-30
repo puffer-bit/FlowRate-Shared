@@ -1,4 +1,4 @@
-version 4.3
+version 4.5
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -257,6 +257,8 @@ BaseMessage <- "SetMessageReactionRequest": SetMessageReactionRequest
 BaseMessage <- "SetMessageReactionResponse": SetMessageReactionResponse
 BaseMessage <- "UnregisterPushTokenRequest": UnregisterPushTokenRequest
 BaseMessage <- "UnregisterPushTokenResponse": UnregisterPushTokenResponse
+BaseMessage <- "UserDeleteAccountRequest": UserDeleteAccountRequest
+BaseMessage <- "UserDeleteAccountResponse": UserDeleteAccountResponse
 BaseMessage <- "UserPasskeyDeleteRequest": UserPasskeyDeleteRequest
 BaseMessage <- "UserPasskeyOptionsRequest": UserPasskeyOptionsRequest
 BaseMessage <- "UserPasskeyOptionsResponse": UserPasskeyOptionsResponse
@@ -1307,6 +1309,9 @@ UserDTO.RoleIds: List<Int32>
 UserDTO.State: UserState
 UserDTO.Status: UserStatus
 UserDTO.Username: String
+UserDeleteAccountRequest.Proof: UserSecurityProofDTO
+UserDeleteAccountRequest.RequestId: Guid
+UserDeleteAccountResponse.RequestId: Guid
 UserDeviceDTO.AppVersion: String
 UserDeviceDTO.Architecture: String
 UserDeviceDTO.OsVersion: String
