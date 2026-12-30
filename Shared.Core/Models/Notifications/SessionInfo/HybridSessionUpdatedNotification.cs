@@ -15,7 +15,11 @@ public record HybridSessionSFUNodeChangedNotification(int SessionId)
 public record HybridSessionSFUNodeConnectionChangedNotification(int SessionId, bool IsConnected)
     : HybridSessionUpdatedNotification;
 
-public record HybridSessionPeerStateChangedNotification(int SessionId, int UserId, HybridSessionPeerState State)
+/// <param name="IsReconnecting">
+/// The user lost the connection to the server and the place is kept for them (protocol 4.4).
+/// </param>
+public record HybridSessionPeerStateChangedNotification(int SessionId, int UserId, HybridSessionPeerState State,
+    bool IsReconnecting = false)
     : HybridSessionUpdatedNotification;
 
 public record HybridSessionPeerJoinedNotification(int SessionId, PeerDTO Peer)

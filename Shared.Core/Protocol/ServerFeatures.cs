@@ -7,7 +7,7 @@ namespace Shared.Protocol;
 public static class ServerFeatures
 {
     /// <summary>Every feature this build of Shared knows of; the server sends those it serves.</summary>
-    public static IReadOnlyList<string> All { get; } = [H264High, StreamSettings, CameraOnDemand];
+    public static IReadOnlyList<string> All { get; } = [H264High, StreamSettings, CameraOnDemand, SessionResume];
 
     /// <summary>
     /// The SFU takes H.264 High streams next to Constrained Baseline and fills Outbound/Inbound.Profile
@@ -25,4 +25,10 @@ public static class ServerFeatures
     /// A client that joins with IsCameraOnDemand receives only the cameras it asks for (protocol 4.2).
     /// </summary>
     public const string CameraOnDemand = "camera-on-demand";
+
+    /// <summary>
+    /// The server keeps the place of a user whose connection was lost, with the media going on, for a client that
+    /// joined with IsResumable and returns with HybridSessionResumeRequest (protocol 4.4).
+    /// </summary>
+    public const string SessionResume = "session-resume";
 }

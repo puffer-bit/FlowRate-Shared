@@ -1,4 +1,4 @@
-version 4.3
+version 4.4
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -193,6 +193,8 @@ BaseMessage <- "HybridSessionPokeResponse": HybridSessionPokeResponse
 BaseMessage <- "HybridSessionReconfiguredNotification": HybridSessionReconfiguredNotification
 BaseMessage <- "HybridSessionResumeInboundsRequest": HybridSessionResumeInboundsRequest
 BaseMessage <- "HybridSessionResumeInboundsResponse": HybridSessionResumeInboundsResponse
+BaseMessage <- "HybridSessionResumeRequest": HybridSessionResumeRequest
+BaseMessage <- "HybridSessionResumeResponse": HybridSessionResumeResponse
 BaseMessage <- "HybridSessionSFUNodeChangedNotification": HybridSessionSFUNodeChangedNotification
 BaseMessage <- "HybridSessionSFUNodeConnectionChangedNotification": HybridSessionSFUNodeConnectionChangedNotification
 BaseMessage <- "HybridSessionSetAfkRequest": HybridSessionSetAfkRequest
@@ -860,6 +862,7 @@ HybridSessionDeletedNotification.SessionId: Int32
 HybridSessionJoinRequest.ClientEpoch: String
 HybridSessionJoinRequest.DecodedCodecs: List<WebRTCVideoCodecs>
 HybridSessionJoinRequest.IsCameraOnDemand: Boolean
+HybridSessionJoinRequest.IsResumable: Boolean
 HybridSessionJoinRequest.ReceiveSettings: InboundStreamSettings
 HybridSessionJoinRequest.RequestId: Guid
 HybridSessionJoinRequest.SessionId: Int32
@@ -937,6 +940,7 @@ HybridSessionPeerSoundMuteChangedNotification.IsMuted: Boolean
 HybridSessionPeerSoundMuteChangedNotification.SessionId: Int32
 HybridSessionPeerSoundMuteChangedNotification.UserId: Int32
 HybridSessionPeerState = enum New=0, WaitingForApprove=1, Connecting=3, WaitingForServer=4, Connected=5, Closed=6
+HybridSessionPeerStateChangedNotification.IsReconnecting: Boolean
 HybridSessionPeerStateChangedNotification.SessionId: Int32
 HybridSessionPeerStateChangedNotification.State: HybridSessionPeerState
 HybridSessionPeerStateChangedNotification.UserId: Int32
@@ -951,6 +955,13 @@ HybridSessionResumeInboundsRequest.InboundIds: List<String>
 HybridSessionResumeInboundsRequest.RequestId: Guid
 HybridSessionResumeInboundsRequest.SessionId: Int32
 HybridSessionResumeInboundsResponse.RequestId: Guid
+HybridSessionResumeRequest.ClientEpoch: String
+HybridSessionResumeRequest.RequestId: Guid
+HybridSessionResumeRequest.SessionId: Int32
+HybridSessionResumeResponse.Inbounds: List<Inbound>
+HybridSessionResumeResponse.Outbounds: List<Outbound>
+HybridSessionResumeResponse.Peers: Dictionary<Int32, PeerDTO>
+HybridSessionResumeResponse.RequestId: Guid
 HybridSessionSFUNodeChangedNotification.SessionId: Int32
 HybridSessionSFUNodeConnectionChangedNotification.IsConnected: Boolean
 HybridSessionSFUNodeConnectionChangedNotification.SessionId: Int32
@@ -1160,6 +1171,7 @@ PeerDTO.IsApproved: Boolean
 PeerDTO.IsConnected: Boolean
 PeerDTO.IsListening: Boolean
 PeerDTO.IsMicrophoneMuted: Boolean
+PeerDTO.IsReconnecting: Boolean
 PeerDTO.IsRejected: Boolean
 PeerDTO.IsScreenAudioActive: Boolean
 PeerDTO.IsScreenShareActive: Boolean
