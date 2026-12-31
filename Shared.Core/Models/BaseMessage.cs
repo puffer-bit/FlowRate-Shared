@@ -182,6 +182,7 @@ namespace Shared.Models;
 [JsonDerivedType(typeof(EditMessageRequest), typeDiscriminator: "EditMessageRequest")]
 [JsonDerivedType(typeof(SetMessageReactionRequest), typeDiscriminator: "SetMessageReactionRequest")]
 [JsonDerivedType(typeof(SendMessageRequest), typeDiscriminator: "SendMessageRequest")]
+[JsonDerivedType(typeof(ForwardMessageRequest), typeDiscriminator: "ForwardMessageRequest")]
 
 [JsonDerivedType(typeof(ApproveUserRequest), typeDiscriminator: "ApproveUserRequest")]
 [JsonDerivedType(typeof(CreateSessionRequest), typeDiscriminator: "CreateSessionRequest")]
@@ -271,6 +272,7 @@ namespace Shared.Models;
 [JsonDerivedType(typeof(EditMessageResponse), typeDiscriminator: "EditMessageResponse")]
 [JsonDerivedType(typeof(SetMessageReactionResponse), typeDiscriminator: "SetMessageReactionResponse")]
 [JsonDerivedType(typeof(SendMessageResponse), typeDiscriminator: "SendMessageResponse")]
+[JsonDerivedType(typeof(ForwardMessageResponse), typeDiscriminator: "ForwardMessageResponse")]
 
 [JsonDerivedType(typeof(ApproveUserResponse), typeDiscriminator: "ApproveUserResponse")]
 [JsonDerivedType(typeof(CreateSessionResponse), typeDiscriminator: "CreateSessionResponse")]

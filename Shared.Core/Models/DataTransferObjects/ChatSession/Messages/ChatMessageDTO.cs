@@ -15,6 +15,12 @@ public class ChatMessageDTO
     /// null for messages of older clients and system messages.
     /// </summary>
     public Guid? ClientMessageId { get; init; }
+
+    /// <summary>
+    /// Who wrote a forwarded message first, however many times it was forwarded; the sender is who forwarded it.
+    /// Null for a message of the sender's own. Such a message is not edited and mentions nobody.
+    /// </summary>
+    public int? ForwardedFromUserId { get; init; }
     public required DateTimeOffset SentAt { get; init; }
     public DateTimeOffset? ScheduledAt { get; set; }
     public DateTimeOffset? ExpiresAt { get; set; }

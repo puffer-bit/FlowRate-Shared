@@ -510,6 +510,20 @@ client can send again whatever it did not get an answer to (a lost answer, a rec
 All three fields are optional. Older clients send no `ClientMessageId`, and their messages are stored
 every time they are sent; older servers ignore it and answer without `Message`.
 
+## Forwarding messages
+
+With the server feature `message-forwarding`, `ForwardMessageRequest(ChatId, SourceChatId, MessageId)` puts a
+copy of a message into `ChatId` and answers with it in `ForwardMessageResponse.Message`. One request forwards one
+message to one chat; `ClientMessageId` works as above. The sender needs ViewSessions in the source chat (and to
+be its member when it is private), and in the other one what sending takes: ViewSessions, SendMessages, and
+AttachFiles for a message with files.
+
+- The text, the images, the files and the preview of the link go along; the reply, the reactions and the pin stay.
+- The server copies the files, so the copy outlives the message. Without room for them it answers `StorageFull`.
+- `ChatMessageDTO.ForwardedFromUserId` is the first author. The chat it came from is not told.
+- The copy is not edited, and the mentions in its text notify nobody. System messages are not forwarded.
+- Who blocked the first author gets no push of the copy, and it is not counted as unread.
+
 ## Typing activity
 
 `ChatTypingRequest(ChatId, IsTyping)` is acknowledged by `ChatTypingResponse`. The authenticated

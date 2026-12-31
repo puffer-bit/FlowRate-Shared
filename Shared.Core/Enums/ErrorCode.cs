@@ -182,6 +182,9 @@ public enum ErrorCode
     /// </summary>
     VideoNotCompressed = 406,
 
+    /// <summary>The storage of the server has no room for the files.</summary>
+    StorageFull = 407,
+
     // Account security
 
     /// <summary>The proof is missing or does not hold: the current password and/or one-time code.</summary>
