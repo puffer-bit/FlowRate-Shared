@@ -151,6 +151,9 @@ public enum ErrorCode
     /// <summary>The user already takes part in the call from another device.</summary>
     CallAnsweredElsewhere = 319,
 
+    /// <summary>The sender keeps as many contacts and blocked users as the server takes.</summary>
+    TooManyUserRelations = 320,
+
     // Values the format allows but the server cannot use
 
     /// <summary>

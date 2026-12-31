@@ -1,4 +1,4 @@
-version 4.5
+version 4.6
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -117,6 +117,8 @@ BaseMessage <- "CoordinatorRolesRequest": CoordinatorRolesRequest
 BaseMessage <- "CoordinatorRolesResponse": CoordinatorRolesResponse
 BaseMessage <- "CoordinatorSetAvatarRequest": CoordinatorSetAvatarRequest
 BaseMessage <- "CoordinatorSetAvatarResponse": CoordinatorSetAvatarResponse
+BaseMessage <- "CoordinatorSetBlockedRequest": CoordinatorSetBlockedRequest
+BaseMessage <- "CoordinatorSetContactRequest": CoordinatorSetContactRequest
 BaseMessage <- "CoordinatorSetIdleRequest": CoordinatorSetIdleRequest
 BaseMessage <- "CoordinatorSetIdleResponse": CoordinatorSetIdleResponse
 BaseMessage <- "CoordinatorSetUserStatusRequest": CoordinatorSetUserStatusRequest
@@ -137,6 +139,10 @@ BaseMessage <- "CoordinatorUserKickedNotification": CoordinatorUserKickedNotific
 BaseMessage <- "CoordinatorUserListRequest": CoordinatorUserListRequest
 BaseMessage <- "CoordinatorUserListResponse": CoordinatorUserListResponse
 BaseMessage <- "CoordinatorUserListUpdatedNotification": CoordinatorUserListUpdatedNotification
+BaseMessage <- "CoordinatorUserRelationChangedNotification": CoordinatorUserRelationChangedNotification
+BaseMessage <- "CoordinatorUserRelationResponse": CoordinatorUserRelationResponse
+BaseMessage <- "CoordinatorUserRelationsRequest": CoordinatorUserRelationsRequest
+BaseMessage <- "CoordinatorUserRelationsResponse": CoordinatorUserRelationsResponse
 BaseMessage <- "CoordinatorUserRolesResponse": CoordinatorUserRolesResponse
 BaseMessage <- "CoordinatorUserSearchRequest": CoordinatorUserSearchRequest
 BaseMessage <- "CoordinatorUserSearchResponse": CoordinatorUserSearchResponse
@@ -646,6 +652,12 @@ CoordinatorSetAvatarRequest.TargetUserId: Int32?
 CoordinatorSetAvatarRequest.UploadId: String
 CoordinatorSetAvatarResponse.RequestId: Guid
 CoordinatorSetAvatarResponse.User: UserDTO
+CoordinatorSetBlockedRequest.IsBlocked: Boolean
+CoordinatorSetBlockedRequest.RequestId: Guid
+CoordinatorSetBlockedRequest.TargetUserId: Int32
+CoordinatorSetContactRequest.IsContact: Boolean
+CoordinatorSetContactRequest.RequestId: Guid
+CoordinatorSetContactRequest.TargetUserId: Int32
 CoordinatorSetIdleRequest.Level: IdleLevel
 CoordinatorSetIdleRequest.RequestId: Guid
 CoordinatorSetIdleResponse.Level: IdleLevel
@@ -737,6 +749,12 @@ CoordinatorUserListRequest.RequestId: Guid
 CoordinatorUserListResponse.RequestId: Guid
 CoordinatorUserListResponse.Users: List<UserDTO>
 CoordinatorUserListUpdatedNotification.Users: IList<UserDTO>
+CoordinatorUserRelationChangedNotification.Relation: UserRelationDTO
+CoordinatorUserRelationResponse.Relation: UserRelationDTO
+CoordinatorUserRelationResponse.RequestId: Guid
+CoordinatorUserRelationsRequest.RequestId: Guid
+CoordinatorUserRelationsResponse.Relations: List<UserRelationDTO>
+CoordinatorUserRelationsResponse.RequestId: Guid
 CoordinatorUserRolesResponse.RequestId: Guid
 CoordinatorUserRolesResponse.RoleIds: IList<Int32>
 CoordinatorUserRolesResponse.TargetUserId: Int32
@@ -805,7 +823,7 @@ EditMessageRequest.MessageId: Int32
 EditMessageRequest.RequestId: Guid
 EditMessageRequest.Text: String
 EditMessageResponse.RequestId: Guid
-ErrorCode = enum Internal=1, TimedOut=2, RateLimited=3, InvalidRequest=4, InsufficientPermissions=5, UserFrozen=6, NotConnected=7, FeatureDisabled=8, UnsupportedRequest=9, AuthFailed=100, Banned=101, OnlineLimitReached=102, UserLimitReached=103, DeviceNotFound=104, LoginFactorsMissing=105, BotLimitReached=106, UserNotFound=200, SessionNotFound=201, PeerNotFound=202, ChatNotFound=203, MessageNotFound=204, ReplyTargetNotFound=205, RoleNotFound=206, CategoryNotFound=207, TransportNotFound=208, UploadNotFound=209, PasskeyNotFound=210, CallNotFound=211, BanNotFound=212, DeviceLinkNotFound=213, Conflict=300, NameTaken=301, DuplicateMessage=302, SessionFull=303, SessionNotEmpty=304, TooManyRoles=305, TooManyCategories=306, WrongSessionType=307, NotMember=308, NotAdmitted=309, AlreadyApproved=310, AlreadyRejected=311, MediaNotActive=312, ChatReadOnly=313, CannotTargetSelf=314, HierarchyViolation=316, NotMessageAuthor=317, CallBusy=318, CallAnsweredElsewhere=319, InvalidValue=400, AttachmentsNotAllowed=401, AttachmentNotReady=402, AttachmentInvalid=403, UnsupportedMedia=404, ImageNotCompressed=405, VideoNotCompressed=406, ProofRequired=500, VerificationFailed=501, SFUError=600, SFUUnavailable=601
+ErrorCode = enum Internal=1, TimedOut=2, RateLimited=3, InvalidRequest=4, InsufficientPermissions=5, UserFrozen=6, NotConnected=7, FeatureDisabled=8, UnsupportedRequest=9, AuthFailed=100, Banned=101, OnlineLimitReached=102, UserLimitReached=103, DeviceNotFound=104, LoginFactorsMissing=105, BotLimitReached=106, UserNotFound=200, SessionNotFound=201, PeerNotFound=202, ChatNotFound=203, MessageNotFound=204, ReplyTargetNotFound=205, RoleNotFound=206, CategoryNotFound=207, TransportNotFound=208, UploadNotFound=209, PasskeyNotFound=210, CallNotFound=211, BanNotFound=212, DeviceLinkNotFound=213, Conflict=300, NameTaken=301, DuplicateMessage=302, SessionFull=303, SessionNotEmpty=304, TooManyRoles=305, TooManyCategories=306, WrongSessionType=307, NotMember=308, NotAdmitted=309, AlreadyApproved=310, AlreadyRejected=311, MediaNotActive=312, ChatReadOnly=313, CannotTargetSelf=314, HierarchyViolation=316, NotMessageAuthor=317, CallBusy=318, CallAnsweredElsewhere=319, TooManyUserRelations=320, InvalidValue=400, AttachmentsNotAllowed=401, AttachmentNotReady=402, AttachmentInvalid=403, UnsupportedMedia=404, ImageNotCompressed=405, VideoNotCompressed=406, ProofRequired=500, VerificationFailed=501, SFUError=600, SFUUnavailable=601
 ErrorResponse.Code: ErrorCode
 ErrorResponse.Details: String
 ErrorResponse.Fields: IDictionary<String, String[]>
@@ -1335,6 +1353,9 @@ UserRecoveryKeyResetRequest.Keys: RecoveryKeysDTO
 UserRecoveryKeyResetRequest.Proof: UserSecurityProofDTO
 UserRecoveryKeyResetRequest.RequestId: Guid
 UserRecoveryKeyResetResponse.RequestId: Guid
+UserRelationDTO.IsBlocked: Boolean
+UserRelationDTO.IsContact: Boolean
+UserRelationDTO.User: UserDTO
 UserSecurityDTO.HasPassword: Boolean
 UserSecurityDTO.IsTwoFactorEnabled: Boolean
 UserSecurityDTO.IsTwoFactorPending: Boolean

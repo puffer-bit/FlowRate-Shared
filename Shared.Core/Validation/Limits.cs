@@ -30,6 +30,9 @@ public static class Limits
     public const int UsernameMaxLength = 32;
     public const int UserSearchMaxCount = 20;
 
+    /// <summary>Contacts and blocked users of one user together.</summary>
+    public const int UserRelationsMaxCount = 1000;
+
     public const int RoleNameMaxLength = 32;
     public const int RolesMaxCount = 100;
     public const int RoleColorMax = 0xFFFFFF;

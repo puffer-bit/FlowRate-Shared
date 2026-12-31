@@ -7,7 +7,8 @@ namespace Shared.Protocol;
 public static class ServerFeatures
 {
     /// <summary>Every feature this build of Shared knows of; the server sends those it serves.</summary>
-    public static IReadOnlyList<string> All { get; } = [H264High, StreamSettings, CameraOnDemand, AccountDeletion];
+    public static IReadOnlyList<string> All { get; } = [H264High, StreamSettings, CameraOnDemand, AccountDeletion,
+        UserRelations];
 
     /// <summary>
     /// The SFU takes H.264 High streams next to Constrained Baseline and fills Outbound/Inbound.Profile
@@ -28,4 +29,7 @@ public static class ServerFeatures
 
     /// <summary>Users delete their own account with UserDeleteAccountRequest (protocol 4.5).</summary>
     public const string AccountDeletion = "account-deletion";
+
+    /// <summary>The server keeps the contacts and the blocked users of each user (protocol 4.6).</summary>
+    public const string UserRelations = "user-relations";
 }

@@ -298,6 +298,32 @@ shown to others. Like the status, it is null while others see the user offline o
 always gets their own. A change of the device shown is announced with `CoordinatorUserUpdatedNotification`.
 Clients draw a phone instead of the dot of the online status for a user on a phone.
 
+### Contacts and blocked users
+
+With the server feature `user-relations` the server keeps, for every user, their contacts and the users they
+blocked, the same on all their devices. Both are one-way: the other user is not asked and not told. There are at
+most `Limits.UserRelationsMaxCount` of them together, more is answered `TooManyUserRelations`. Bots have none.
+
+| Request | What it does |
+| --- | --- |
+| `CoordinatorUserRelationsRequest` | All of them (`UserRelationDTO`: the user, `IsContact`, `IsBlocked`) |
+| `CoordinatorSetContactRequest` | Adds a contact or takes it off |
+| `CoordinatorSetBlockedRequest` | Blocks a user or unblocks them; a contact stays one meanwhile |
+
+Every connected device of the user gets `CoordinatorUserRelationChangedNotification`; with neither flag set the
+relation is gone. A deleted user is dropped from every list, announced only as `CoordinatorUserDeletedNotification`.
+
+What the server does about a block:
+
+- Their direct chat is closed to both: writing, editing, reactions, pins and calls are answered
+  `InsufficientPermissions`, a running call ends, and a new direct chat is not created. The history stays.
+- The blocked user cannot add the other to a group or poke them (`InsufficientPermissions`), and their group call
+  does not ring for them, though they may join it.
+- Their typing, push notifications (mentions too) and unread counts do not reach who blocked them.
+
+In channels, groups and voice both still take part, and messages and media of a blocked user are sent as before:
+hiding them is up to the client. Roles and moderation are not affected.
+
 ### Idle presence
 
 `CoordinatorSetIdleRequest(Level)` tells how long the sending device has gone without input (`IdleLevel`:
