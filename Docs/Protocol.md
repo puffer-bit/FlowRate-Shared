@@ -324,6 +324,28 @@ What the server does about a block:
 In channels, groups and voice both still take part, and messages and media of a blocked user are sent as before:
 hiding them is up to the client. Roles and moderation are not affected.
 
+### Reports
+
+With the server feature `reports` users report messages and each other to the moderators of the server: the users
+with the permission `ManageReports`, and the administrators of its panel.
+
+| Request | What it does |
+| --- | --- |
+| `CoordinatorReportMessageRequest` | Reports a message of a chat the sender sees |
+| `CoordinatorReportUserRequest` | Reports a user |
+| `CoordinatorReportsRequest` | Moderators: the open reports and the last closed ones |
+| `CoordinatorSetReportClosedRequest` | Moderators: closes a report or opens it again |
+| `CoordinatorDeleteReportedMessageRequest` | Moderators: deletes the reported message, in a private chat as well |
+
+What is said about one message, or about one user, is one `ReportDTO` with a complaint for each reporter, until it is
+closed. A report has the message as it was when it was first reported: its text, the names of its files and reduced
+images under `/media/reports`. A moderator gets nothing else of a private chat. A user has complaints in at most
+`Limits.OpenReportsPerUserMaxCount` open reports, more is answered `TooManyReports`.
+
+Moderators get `CoordinatorReportChangedNotification` about each change. Neither the reported user is told, nor a
+moderator about a report on themselves: for them it does not exist (`ReportNotFound`). Banning is done with
+`CoordinatorBanRequest`, and needs `BanMembers`, as ever. The server removes a report some months after it was closed.
+
 ### Idle presence
 
 `CoordinatorSetIdleRequest(Level)` tells how long the sending device has gone without input (`IdleLevel`:

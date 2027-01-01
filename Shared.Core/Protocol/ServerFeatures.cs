@@ -8,7 +8,7 @@ public static class ServerFeatures
 {
     /// <summary>Every feature this build of Shared knows of; the server sends those it serves.</summary>
     public static IReadOnlyList<string> All { get; } = [H264High, StreamSettings, CameraOnDemand, AccountDeletion,
-        UserRelations, MessageForwarding];
+        UserRelations, MessageForwarding, Reports];
 
     /// <summary>
     /// The SFU takes H.264 High streams next to Constrained Baseline and fills Outbound/Inbound.Profile
@@ -35,4 +35,7 @@ public static class ServerFeatures
 
     /// <summary>Messages are forwarded to other chats with ForwardMessageRequest (protocol 4.7).</summary>
     public const string MessageForwarding = "message-forwarding";
+
+    /// <summary>Users report messages and each other to the moderators of the server (protocol 4.8).</summary>
+    public const string Reports = "reports";
 }

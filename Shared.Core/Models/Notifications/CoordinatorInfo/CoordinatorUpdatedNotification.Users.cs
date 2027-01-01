@@ -39,6 +39,13 @@ public record AccountDeviceAddedNotification(AccountDeviceDTO Device)
 public record CoordinatorUserRelationChangedNotification(UserRelationDTO Relation)
     : CoordinatorUpdatedNotification;
 
+/// <summary>
+/// Sent to the connected users with the permission ManageReports, except the reported one, when there is a new report or one changed: a
+/// complaint was added, the message was deleted, or it was closed or opened again.
+/// </summary>
+public record CoordinatorReportChangedNotification(ReportDTO Report)
+    : CoordinatorUpdatedNotification;
+
 /// <summary>A device of the account approved the new device waiting on this connection; it is logged in now.</summary>
 public record DeviceLinkCompletedNotification(UserDTO User, Guid DeviceId)
     : CoordinatorUpdatedNotification;

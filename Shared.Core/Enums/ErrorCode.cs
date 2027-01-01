@@ -96,6 +96,9 @@ public enum ErrorCode
     /// <summary>No new device waits with this code, or its code has expired.</summary>
     DeviceLinkNotFound = 213,
 
+    /// <summary>The report is not known to the sender: there is none, or it is about them.</summary>
+    ReportNotFound = 214,
+
     // The state of things does not allow the request
 
     /// <summary>
@@ -153,6 +156,9 @@ public enum ErrorCode
 
     /// <summary>The sender keeps as many contacts and blocked users as the server takes.</summary>
     TooManyUserRelations = 320,
+
+    /// <summary>The sender has as many open reports as the server takes.</summary>
+    TooManyReports = 321,
 
     // Values the format allows but the server cannot use
 

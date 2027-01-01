@@ -69,10 +69,16 @@ public enum Permission : ulong
     /// </summary>
     ManageBots = 1UL << 19,
 
+    /// <summary>
+    /// See the reports of users, close them and delete the reported messages of users below one's own highest role,
+    /// in chats one does not see as well. Banning still needs <see cref="BanMembers"/>.
+    /// </summary>
+    ManageReports = 1UL << 20,
+
     All = Administrator | ViewCoordinatorSettings | ManageCoordinatorSettings | ManageRoles | CreateSessions
           | ManageSessions | KickMembers | BanMembers | ApproveMembers | ManageMessages | ManageUsers
           | ViewSessions | SendMessages | AttachFiles | JoinSessions | Speak | ShareVideo | PokeMembers | MoveMembers
-          | ManageBots,
+          | ManageBots | ManageReports,
 
     /// <summary>What the everyone role has on a new coordinator, and what it gains on an older one.</summary>
     Default = ViewSessions | SendMessages | AttachFiles | JoinSessions | Speak | ShareVideo | PokeMembers,
