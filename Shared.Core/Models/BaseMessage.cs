@@ -109,6 +109,9 @@ namespace Shared.Models;
 [JsonDerivedType(typeof(HybridSessionPeerAfkChangedNotification), typeDiscriminator: "HybridSessionPeerAfkChangedNotification")]
 [JsonDerivedType(typeof(HybridSessionPeerPokedNotification), typeDiscriminator: "HybridSessionPeerPokedNotification")]
 [JsonDerivedType(typeof(HybridSessionPeerListeningChangedNotification), typeDiscriminator: "HybridSessionPeerListeningChangedNotification")]
+[JsonDerivedType(typeof(HybridSessionScreenDrawingChangedNotification), typeDiscriminator: "HybridSessionScreenDrawingChangedNotification")]
+[JsonDerivedType(typeof(HybridSessionScreenDrawingForbiddenNotification), typeDiscriminator: "HybridSessionScreenDrawingForbiddenNotification")]
+[JsonDerivedType(typeof(HybridSessionDrawnNotification), typeDiscriminator: "HybridSessionDrawnNotification")]
 
 // Requests
 
@@ -220,6 +223,8 @@ namespace Shared.Models;
 [JsonDerivedType(typeof(HybridSessionSetSoundMuteRequest), typeDiscriminator: "HybridSessionSetSoundMuteRequest")]
 [JsonDerivedType(typeof(HybridSessionSetAfkRequest), typeDiscriminator: "HybridSessionSetAfkRequest")]
 [JsonDerivedType(typeof(HybridSessionPokeRequest), typeDiscriminator: "HybridSessionPokeRequest")]
+[JsonDerivedType(typeof(HybridSessionSetScreenDrawingRequest), typeDiscriminator: "HybridSessionSetScreenDrawingRequest")]
+[JsonDerivedType(typeof(HybridSessionDrawRequest), typeDiscriminator: "HybridSessionDrawRequest")]
 [JsonDerivedType(typeof(HybridSessionMovePeerRequest), typeDiscriminator: "HybridSessionMovePeerRequest")]
 [JsonDerivedType(typeof(HybridSessionSetMediaSubscriptionRequest), typeDiscriminator: "HybridSessionSetMediaSubscriptionRequest")]
 
@@ -309,6 +314,7 @@ namespace Shared.Models;
 [JsonDerivedType(typeof(HybridSessionSetSoundMuteResponse), typeDiscriminator: "HybridSessionSetSoundMuteResponse")]
 [JsonDerivedType(typeof(HybridSessionSetAfkResponse), typeDiscriminator: "HybridSessionSetAfkResponse")]
 [JsonDerivedType(typeof(HybridSessionPokeResponse), typeDiscriminator: "HybridSessionPokeResponse")]
+[JsonDerivedType(typeof(HybridSessionSetScreenDrawingResponse), typeDiscriminator: "HybridSessionSetScreenDrawingResponse")]
 [JsonDerivedType(typeof(HybridSessionMovePeerResponse), typeDiscriminator: "HybridSessionMovePeerResponse")]
 [JsonDerivedType(typeof(HybridSessionSetMediaSubscriptionResponse), typeDiscriminator: "HybridSessionSetMediaSubscriptionResponse")]
 

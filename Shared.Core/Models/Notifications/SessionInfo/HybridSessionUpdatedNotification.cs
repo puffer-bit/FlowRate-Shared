@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Shared.Enums;
 using Shared.Models.DataTransferObjects;
 using Shared.Models.Media;
@@ -83,6 +84,28 @@ public record HybridSessionPeerAfkChangedNotification(int SessionId, int UserId,
 /// Set by the server from what the SFU sends the peer; clients show it on bots only.
 /// </summary>
 public record HybridSessionPeerListeningChangedNotification(int SessionId, int UserId, bool IsListening)
+    : HybridSessionUpdatedNotification;
+
+/// <summary>
+/// The viewers of the screen of <paramref name="SharerUserId"/> may draw on it, or no more (protocol 4.9). A share that
+/// stops without IsRestarting ends it too, without this notification.
+/// </summary>
+public record HybridSessionScreenDrawingChangedNotification(int SessionId, int SharerUserId, bool IsAllowed)
+    : HybridSessionUpdatedNotification;
+
+/// <summary>
+/// Sent only to whom it is about: the one who shares forbade them to draw on the screen, or allowed it again. Whoever
+/// is forbidden is told again each time they start watching (protocol 4.9).
+/// </summary>
+public record HybridSessionScreenDrawingForbiddenNotification(int SessionId, int SharerUserId, bool IsForbidden)
+    : HybridSessionUpdatedNotification;
+
+/// <summary>
+/// <paramref name="UserId"/> drew on the screen of <paramref name="SharerUserId"/>: to the one who shares and the other
+/// viewers, with the fields of HybridSessionDrawRequest (protocol 4.9).
+/// </summary>
+public record HybridSessionDrawnNotification(int SessionId, int SharerUserId, int UserId, int StrokeId, List<int> Points,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] StrokeStyleDTO? Style = null)
     : HybridSessionUpdatedNotification;
 
 public record HybridSessionPeerPokedNotification(int SessionId, int UserId, int InitiatorUserId, string? Message = null)

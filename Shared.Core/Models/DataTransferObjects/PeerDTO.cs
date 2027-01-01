@@ -42,6 +42,9 @@ public class PeerDTO
     public bool IsAfk { get; set; }
     public HybridSessionPeerState State { get; set; }
     public string? AfkMessage { get; set; }
+    /// <summary>The viewers of the screen share of this peer may draw on it (protocol 4.9).</summary>
+    public bool IsScreenDrawingAllowed { get; set; }
+
     /// <summary>The users whose screen share this peer watches.</summary>
     public List<int> WatchedScreenShares { get; init; } = new();
 

@@ -791,6 +791,29 @@ its sound it watches (one paused after watching or after the share stopped does 
 the SFU sends, so a client cannot hide it. Clients show it on bots only, as a recording mark: a person receives the
 voices all the time.
 
+## Drawing on a shared screen
+
+With the server feature `screen-drawing` the viewers of a screen share draw on it. The lines are not part of the
+picture: clients show them over it and let them fade by themselves. The server keeps none.
+
+Who shares lets the viewers draw with `HybridSessionSetScreenDrawingRequest(SessionId, IsAllowed, ForbiddenUserIds)`, which
+is `MediaNotActive` without a running share. It carries the whole state each time. Everyone in the session gets
+`HybridSessionScreenDrawingChangedNotification`, and whoever comes later `PeerDTO.IsScreenDrawingAllowed`. A forbidden user
+alone is told, with `HybridSessionScreenDrawingForbiddenNotification`, and again on each start of watching. All of it ends
+with the share. A restart (`IsRestarting`) keeps it, so a client sends the state after every start, also when it is off.
+
+A viewer sends the points of a line with `HybridSessionDrawRequest` about every 50 ms, which the one who shares and the
+other viewers get as `HybridSessionDrawnNotification`:
+
+- `Points` are triples `x, y, t`: the place in the picture from 0 to 10000 and the milliseconds since the line was
+  begun. At most 32 points in a message; a line of one point is a mark.
+- `StrokeId` is the same in all parts of a line.
+- `Style` is how the line looks, null for the usual. Clients do not use it yet.
+
+The request has no answer when it is well formed. The server drops it silently when drawing is off, the sender does
+not watch the share, is forbidden to draw or blocked by who shares, or sends more than 25 in a second. A receiver whose
+connection is behind misses some parts.
+
 ## Server restarts
 
 `ServerRestartNotification(Reason, At, Message)` warns that the server goes down: `Restart`, `Update` or `Shutdown`.
