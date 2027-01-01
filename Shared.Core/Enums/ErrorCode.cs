@@ -96,6 +96,9 @@ public enum ErrorCode
     /// <summary>No new device waits with this code, or its code has expired.</summary>
     DeviceLinkNotFound = 213,
 
+    /// <summary>The report is not known to the sender: there is none, or it is about them.</summary>
+    ReportNotFound = 214,
+
     // The state of things does not allow the request
 
     /// <summary>
@@ -151,6 +154,12 @@ public enum ErrorCode
     /// <summary>The user already takes part in the call from another device.</summary>
     CallAnsweredElsewhere = 319,
 
+    /// <summary>The sender keeps as many contacts and blocked users as the server takes.</summary>
+    TooManyUserRelations = 320,
+
+    /// <summary>The sender has as many open reports as the server takes.</summary>
+    TooManyReports = 321,
+
     // Values the format allows but the server cannot use
 
     /// <summary>
@@ -178,6 +187,9 @@ public enum ErrorCode
     /// video side and the bitrate of that side.
     /// </summary>
     VideoNotCompressed = 406,
+
+    /// <summary>The storage of the server has no room for the files.</summary>
+    StorageFull = 407,
 
     // Account security
 

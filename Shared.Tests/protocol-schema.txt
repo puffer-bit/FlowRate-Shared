@@ -1,4 +1,4 @@
-version 4.3
+version 4.8
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -98,6 +98,7 @@ BaseMessage <- "CoordinatorCreateBotResponse": CoordinatorCreateBotResponse
 BaseMessage <- "CoordinatorCreateRoleRequest": CoordinatorCreateRoleRequest
 BaseMessage <- "CoordinatorDeleteBotRequest": CoordinatorDeleteBotRequest
 BaseMessage <- "CoordinatorDeleteBotResponse": CoordinatorDeleteBotResponse
+BaseMessage <- "CoordinatorDeleteReportedMessageRequest": CoordinatorDeleteReportedMessageRequest
 BaseMessage <- "CoordinatorDeleteRoleRequest": CoordinatorDeleteRoleRequest
 BaseMessage <- "CoordinatorDeleteUserRequest": CoordinatorDeleteUserRequest
 BaseMessage <- "CoordinatorDeleteUserResponse": CoordinatorDeleteUserResponse
@@ -109,6 +110,13 @@ BaseMessage <- "CoordinatorOnlineUsersChangedNotification": CoordinatorOnlineUse
 BaseMessage <- "CoordinatorPermissionsChangedNotification": CoordinatorPermissionsChangedNotification
 BaseMessage <- "CoordinatorReconfiguredNotification": CoordinatorReconfiguredNotification
 BaseMessage <- "CoordinatorReorderRolesRequest": CoordinatorReorderRolesRequest
+BaseMessage <- "CoordinatorReportChangedNotification": CoordinatorReportChangedNotification
+BaseMessage <- "CoordinatorReportMessageRequest": CoordinatorReportMessageRequest
+BaseMessage <- "CoordinatorReportResponse": CoordinatorReportResponse
+BaseMessage <- "CoordinatorReportSentResponse": CoordinatorReportSentResponse
+BaseMessage <- "CoordinatorReportUserRequest": CoordinatorReportUserRequest
+BaseMessage <- "CoordinatorReportsRequest": CoordinatorReportsRequest
+BaseMessage <- "CoordinatorReportsResponse": CoordinatorReportsResponse
 BaseMessage <- "CoordinatorRevokeBanRequest": CoordinatorRevokeBanRequest
 BaseMessage <- "CoordinatorRevokeBanResponse": CoordinatorRevokeBanResponse
 BaseMessage <- "CoordinatorRoleResponse": CoordinatorRoleResponse
@@ -117,8 +125,11 @@ BaseMessage <- "CoordinatorRolesRequest": CoordinatorRolesRequest
 BaseMessage <- "CoordinatorRolesResponse": CoordinatorRolesResponse
 BaseMessage <- "CoordinatorSetAvatarRequest": CoordinatorSetAvatarRequest
 BaseMessage <- "CoordinatorSetAvatarResponse": CoordinatorSetAvatarResponse
+BaseMessage <- "CoordinatorSetBlockedRequest": CoordinatorSetBlockedRequest
+BaseMessage <- "CoordinatorSetContactRequest": CoordinatorSetContactRequest
 BaseMessage <- "CoordinatorSetIdleRequest": CoordinatorSetIdleRequest
 BaseMessage <- "CoordinatorSetIdleResponse": CoordinatorSetIdleResponse
+BaseMessage <- "CoordinatorSetReportClosedRequest": CoordinatorSetReportClosedRequest
 BaseMessage <- "CoordinatorSetUserStatusRequest": CoordinatorSetUserStatusRequest
 BaseMessage <- "CoordinatorSetUserStatusResponse": CoordinatorSetUserStatusResponse
 BaseMessage <- "CoordinatorSettingsRequest": CoordinatorSettingsRequest
@@ -137,6 +148,10 @@ BaseMessage <- "CoordinatorUserKickedNotification": CoordinatorUserKickedNotific
 BaseMessage <- "CoordinatorUserListRequest": CoordinatorUserListRequest
 BaseMessage <- "CoordinatorUserListResponse": CoordinatorUserListResponse
 BaseMessage <- "CoordinatorUserListUpdatedNotification": CoordinatorUserListUpdatedNotification
+BaseMessage <- "CoordinatorUserRelationChangedNotification": CoordinatorUserRelationChangedNotification
+BaseMessage <- "CoordinatorUserRelationResponse": CoordinatorUserRelationResponse
+BaseMessage <- "CoordinatorUserRelationsRequest": CoordinatorUserRelationsRequest
+BaseMessage <- "CoordinatorUserRelationsResponse": CoordinatorUserRelationsResponse
 BaseMessage <- "CoordinatorUserRolesResponse": CoordinatorUserRolesResponse
 BaseMessage <- "CoordinatorUserSearchRequest": CoordinatorUserSearchRequest
 BaseMessage <- "CoordinatorUserSearchResponse": CoordinatorUserSearchResponse
@@ -160,6 +175,8 @@ BaseMessage <- "DeviceLinkStartResponse": DeviceLinkStartResponse
 BaseMessage <- "EditMessageRequest": EditMessageRequest
 BaseMessage <- "EditMessageResponse": EditMessageResponse
 BaseMessage <- "ErrorResponse": ErrorResponse
+BaseMessage <- "ForwardMessageRequest": ForwardMessageRequest
+BaseMessage <- "ForwardMessageResponse": ForwardMessageResponse
 BaseMessage <- "HeartbeatPingRequest": HeartbeatPingRequest
 BaseMessage <- "HeartbeatPingResponse": HeartbeatPingResponse
 BaseMessage <- "HybridSessionConnectTransportRequest": HybridSessionConnectTransportRequest
@@ -257,6 +274,8 @@ BaseMessage <- "SetMessageReactionRequest": SetMessageReactionRequest
 BaseMessage <- "SetMessageReactionResponse": SetMessageReactionResponse
 BaseMessage <- "UnregisterPushTokenRequest": UnregisterPushTokenRequest
 BaseMessage <- "UnregisterPushTokenResponse": UnregisterPushTokenResponse
+BaseMessage <- "UserDeleteAccountRequest": UserDeleteAccountRequest
+BaseMessage <- "UserDeleteAccountResponse": UserDeleteAccountResponse
 BaseMessage <- "UserPasskeyDeleteRequest": UserPasskeyDeleteRequest
 BaseMessage <- "UserPasskeyOptionsRequest": UserPasskeyOptionsRequest
 BaseMessage <- "UserPasskeyOptionsResponse": UserPasskeyOptionsResponse
@@ -378,6 +397,7 @@ ChatMessageDTO.ClientMessageId: Guid?
 ChatMessageDTO.EditedAt: DateTimeOffset?
 ChatMessageDTO.ExpiresAt: DateTimeOffset?
 ChatMessageDTO.Files: List<ChatFileDTO>
+ChatMessageDTO.ForwardedFromUserId: Int32?
 ChatMessageDTO.Id: Int32
 ChatMessageDTO.IsDeleted: Boolean
 ChatMessageDTO.IsLinkPreviewDisabled: Boolean
@@ -565,6 +585,8 @@ CoordinatorDeleteBotRequest.RequestId: Guid
 CoordinatorDeleteBotRequest.TargetUserId: Int32
 CoordinatorDeleteBotResponse.RequestId: Guid
 CoordinatorDeleteBotResponse.TargetUserId: Int32
+CoordinatorDeleteReportedMessageRequest.ReportId: Int32
+CoordinatorDeleteReportedMessageRequest.RequestId: Guid
 CoordinatorDeleteRoleRequest.RequestId: Guid
 CoordinatorDeleteRoleRequest.RoleId: Int32
 CoordinatorDeleteUserRequest.RequestId: Guid
@@ -603,6 +625,22 @@ CoordinatorRateLimitsDTO.SessionMedia: RequestRateDTO
 CoordinatorReconfiguredNotification.Coordinator: CoordinatorSessionDTO
 CoordinatorReorderRolesRequest.RequestId: Guid
 CoordinatorReorderRolesRequest.RoleIds: IList<Int32>
+CoordinatorReportChangedNotification.Report: ReportDTO
+CoordinatorReportMessageRequest.ChatId: Int32
+CoordinatorReportMessageRequest.Comment: String
+CoordinatorReportMessageRequest.MessageId: Int32
+CoordinatorReportMessageRequest.Reason: ReportReason
+CoordinatorReportMessageRequest.RequestId: Guid
+CoordinatorReportResponse.Report: ReportDTO
+CoordinatorReportResponse.RequestId: Guid
+CoordinatorReportSentResponse.RequestId: Guid
+CoordinatorReportUserRequest.Comment: String
+CoordinatorReportUserRequest.Reason: ReportReason
+CoordinatorReportUserRequest.RequestId: Guid
+CoordinatorReportUserRequest.TargetUserId: Int32
+CoordinatorReportsRequest.RequestId: Guid
+CoordinatorReportsResponse.Reports: List<ReportDTO>
+CoordinatorReportsResponse.RequestId: Guid
 CoordinatorRevokeBanRequest.BanId: Guid
 CoordinatorRevokeBanRequest.RequestId: Guid
 CoordinatorRevokeBanResponse.RequestId: Guid
@@ -644,10 +682,19 @@ CoordinatorSetAvatarRequest.TargetUserId: Int32?
 CoordinatorSetAvatarRequest.UploadId: String
 CoordinatorSetAvatarResponse.RequestId: Guid
 CoordinatorSetAvatarResponse.User: UserDTO
+CoordinatorSetBlockedRequest.IsBlocked: Boolean
+CoordinatorSetBlockedRequest.RequestId: Guid
+CoordinatorSetBlockedRequest.TargetUserId: Int32
+CoordinatorSetContactRequest.IsContact: Boolean
+CoordinatorSetContactRequest.RequestId: Guid
+CoordinatorSetContactRequest.TargetUserId: Int32
 CoordinatorSetIdleRequest.Level: IdleLevel
 CoordinatorSetIdleRequest.RequestId: Guid
 CoordinatorSetIdleResponse.Level: IdleLevel
 CoordinatorSetIdleResponse.RequestId: Guid
+CoordinatorSetReportClosedRequest.IsClosed: Boolean
+CoordinatorSetReportClosedRequest.ReportId: Int32
+CoordinatorSetReportClosedRequest.RequestId: Guid
 CoordinatorSetUserStatusRequest.RequestId: Guid
 CoordinatorSetUserStatusRequest.Status: UserStatus
 CoordinatorSetUserStatusResponse.RequestId: Guid
@@ -735,6 +782,12 @@ CoordinatorUserListRequest.RequestId: Guid
 CoordinatorUserListResponse.RequestId: Guid
 CoordinatorUserListResponse.Users: List<UserDTO>
 CoordinatorUserListUpdatedNotification.Users: IList<UserDTO>
+CoordinatorUserRelationChangedNotification.Relation: UserRelationDTO
+CoordinatorUserRelationResponse.Relation: UserRelationDTO
+CoordinatorUserRelationResponse.RequestId: Guid
+CoordinatorUserRelationsRequest.RequestId: Guid
+CoordinatorUserRelationsResponse.Relations: List<UserRelationDTO>
+CoordinatorUserRelationsResponse.RequestId: Guid
 CoordinatorUserRolesResponse.RequestId: Guid
 CoordinatorUserRolesResponse.RoleIds: IList<Int32>
 CoordinatorUserRolesResponse.TargetUserId: Int32
@@ -803,7 +856,7 @@ EditMessageRequest.MessageId: Int32
 EditMessageRequest.RequestId: Guid
 EditMessageRequest.Text: String
 EditMessageResponse.RequestId: Guid
-ErrorCode = enum Internal=1, TimedOut=2, RateLimited=3, InvalidRequest=4, InsufficientPermissions=5, UserFrozen=6, NotConnected=7, FeatureDisabled=8, UnsupportedRequest=9, AuthFailed=100, Banned=101, OnlineLimitReached=102, UserLimitReached=103, DeviceNotFound=104, LoginFactorsMissing=105, BotLimitReached=106, UserNotFound=200, SessionNotFound=201, PeerNotFound=202, ChatNotFound=203, MessageNotFound=204, ReplyTargetNotFound=205, RoleNotFound=206, CategoryNotFound=207, TransportNotFound=208, UploadNotFound=209, PasskeyNotFound=210, CallNotFound=211, BanNotFound=212, DeviceLinkNotFound=213, Conflict=300, NameTaken=301, DuplicateMessage=302, SessionFull=303, SessionNotEmpty=304, TooManyRoles=305, TooManyCategories=306, WrongSessionType=307, NotMember=308, NotAdmitted=309, AlreadyApproved=310, AlreadyRejected=311, MediaNotActive=312, ChatReadOnly=313, CannotTargetSelf=314, HierarchyViolation=316, NotMessageAuthor=317, CallBusy=318, CallAnsweredElsewhere=319, InvalidValue=400, AttachmentsNotAllowed=401, AttachmentNotReady=402, AttachmentInvalid=403, UnsupportedMedia=404, ImageNotCompressed=405, VideoNotCompressed=406, ProofRequired=500, VerificationFailed=501, SFUError=600, SFUUnavailable=601
+ErrorCode = enum Internal=1, TimedOut=2, RateLimited=3, InvalidRequest=4, InsufficientPermissions=5, UserFrozen=6, NotConnected=7, FeatureDisabled=8, UnsupportedRequest=9, AuthFailed=100, Banned=101, OnlineLimitReached=102, UserLimitReached=103, DeviceNotFound=104, LoginFactorsMissing=105, BotLimitReached=106, UserNotFound=200, SessionNotFound=201, PeerNotFound=202, ChatNotFound=203, MessageNotFound=204, ReplyTargetNotFound=205, RoleNotFound=206, CategoryNotFound=207, TransportNotFound=208, UploadNotFound=209, PasskeyNotFound=210, CallNotFound=211, BanNotFound=212, DeviceLinkNotFound=213, ReportNotFound=214, Conflict=300, NameTaken=301, DuplicateMessage=302, SessionFull=303, SessionNotEmpty=304, TooManyRoles=305, TooManyCategories=306, WrongSessionType=307, NotMember=308, NotAdmitted=309, AlreadyApproved=310, AlreadyRejected=311, MediaNotActive=312, ChatReadOnly=313, CannotTargetSelf=314, HierarchyViolation=316, NotMessageAuthor=317, CallBusy=318, CallAnsweredElsewhere=319, TooManyUserRelations=320, TooManyReports=321, InvalidValue=400, AttachmentsNotAllowed=401, AttachmentNotReady=402, AttachmentInvalid=403, UnsupportedMedia=404, ImageNotCompressed=405, VideoNotCompressed=406, StorageFull=407, ProofRequired=500, VerificationFailed=501, SFUError=600, SFUUnavailable=601
 ErrorResponse.Code: ErrorCode
 ErrorResponse.Details: String
 ErrorResponse.Fields: IDictionary<String, String[]>
@@ -820,6 +873,13 @@ FIDO2LoginOptionsDTO.Challenge: String
 FIDO2LoginOptionsDTO.RpId: String
 FIDO2LoginOptionsDTO.Timeout: Int64
 FIDO2LoginOptionsDTO.UserVerification: String
+ForwardMessageRequest.ChatId: Int32
+ForwardMessageRequest.ClientMessageId: Guid?
+ForwardMessageRequest.MessageId: Int32
+ForwardMessageRequest.RequestId: Guid
+ForwardMessageRequest.SourceChatId: Int32
+ForwardMessageResponse.Message: ChatMessageDTO
+ForwardMessageResponse.RequestId: Guid
 H264Profile = enum ConstrainedBaseline=0, High=1
 HeartbeatPingRequest.RequestId: Guid
 HeartbeatPingResponse.RequestId: Guid
@@ -1173,7 +1233,7 @@ PeerDTO.UserId: Int32
 PeerDTO.VideoShareProfile: H264Profile
 PeerDTO.VideoShareStream: VideoStreamInfo
 PeerDTO.WatchedScreenShares: List<Int32>
-Permission = enum None=0, Administrator=1, ViewCoordinatorSettings=2, ManageCoordinatorSettings=4, ManageRoles=8, CreateSessions=16, ManageSessions=32, KickMembers=64, BanMembers=128, ApproveMembers=256, ManageMessages=512, ManageUsers=1024, ViewSessions=2048, SendMessages=4096, AttachFiles=8192, JoinSessions=16384, Speak=32768, ShareVideo=65536, PokeMembers=131072, Default=260096, SessionScoped=260608, MoveMembers=262144, ManageBots=524288, All=1048575
+Permission = enum None=0, Administrator=1, ViewCoordinatorSettings=2, ManageCoordinatorSettings=4, ManageRoles=8, CreateSessions=16, ManageSessions=32, KickMembers=64, BanMembers=128, ApproveMembers=256, ManageMessages=512, ManageUsers=1024, ViewSessions=2048, SendMessages=4096, AttachFiles=8192, JoinSessions=16384, Speak=32768, ShareVideo=65536, PokeMembers=131072, Default=260096, SessionScoped=260608, MoveMembers=262144, ManageBots=524288, ManageReports=1048576, All=2097151
 PushDeclineCallRequest.CallId: Guid
 PushMarkReadRequest.ChatId: Int32
 PushMarkReadRequest.MessageId: Int32
@@ -1204,6 +1264,32 @@ RejectUserResponse.TargetUserId: Int32
 RenameSessionCategoryRequest.CategoryId: Int32
 RenameSessionCategoryRequest.Name: String
 RenameSessionCategoryRequest.RequestId: Guid
+ReportComplaintDTO.Comment: String
+ReportComplaintDTO.CreatedAt: DateTimeOffset
+ReportComplaintDTO.Reason: ReportReason
+ReportComplaintDTO.User: UserDTO
+ReportComplaintDTO.UserId: Int32
+ReportDTO.ClosedAt: DateTimeOffset?
+ReportDTO.ClosedBy: UserDTO
+ReportDTO.Complaints: List<ReportComplaintDTO>
+ReportDTO.CreatedAt: DateTimeOffset
+ReportDTO.Id: Int32
+ReportDTO.Message: ReportedMessageDTO
+ReportDTO.Target: UserDTO
+ReportDTO.TargetUserId: Int32
+ReportReason = enum Spam=0, Abuse=1, Violence=2, SexualContent=3, ChildHarm=4, Other=5
+ReportedFileDTO.FileName: String
+ReportedFileDTO.MimeType: String
+ReportedFileDTO.PreviewUrl: String
+ReportedFileDTO.Size: Int64
+ReportedMessageDTO.ChatId: Int32
+ReportedMessageDTO.ChatKind: ChatKind
+ReportedMessageDTO.ChatName: String
+ReportedMessageDTO.Files: List<ReportedFileDTO>
+ReportedMessageDTO.IsDeleted: Boolean
+ReportedMessageDTO.MessageId: Int32
+ReportedMessageDTO.SentAt: DateTimeOffset
+ReportedMessageDTO.Text: String
 RequestRateDTO.Count: Int32
 RequestRateDTO.PeriodSeconds: Double
 RoleDTO.Color: Int32?
@@ -1307,6 +1393,9 @@ UserDTO.RoleIds: List<Int32>
 UserDTO.State: UserState
 UserDTO.Status: UserStatus
 UserDTO.Username: String
+UserDeleteAccountRequest.Proof: UserSecurityProofDTO
+UserDeleteAccountRequest.RequestId: Guid
+UserDeleteAccountResponse.RequestId: Guid
 UserDeviceDTO.AppVersion: String
 UserDeviceDTO.Architecture: String
 UserDeviceDTO.OsVersion: String
@@ -1330,6 +1419,9 @@ UserRecoveryKeyResetRequest.Keys: RecoveryKeysDTO
 UserRecoveryKeyResetRequest.Proof: UserSecurityProofDTO
 UserRecoveryKeyResetRequest.RequestId: Guid
 UserRecoveryKeyResetResponse.RequestId: Guid
+UserRelationDTO.IsBlocked: Boolean
+UserRelationDTO.IsContact: Boolean
+UserRelationDTO.User: UserDTO
 UserSecurityDTO.HasPassword: Boolean
 UserSecurityDTO.IsTwoFactorEnabled: Boolean
 UserSecurityDTO.IsTwoFactorPending: Boolean

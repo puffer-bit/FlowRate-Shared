@@ -276,6 +276,7 @@ Once logged in, the client sets up the sender's own login with the `User*` reque
 | `UserPasskeyRegisterRequest` | Registers the passkey made for those options (`RegistrationResponseJSON`) |
 | `UserPasskeyDeleteRequest` | Removes a passkey |
 | `UserRecoveryKeyResetRequest` | Replaces the recovery keys with those of a new phrase (answered `UserRecoveryKeyResetResponse`); the devices stay |
+| `UserDeleteAccountRequest` | Deletes the account with its devices, logins, roles and avatar (answered `UserDeleteAccountResponse`); the messages stay, from a deleted user. The server then closes every connection of the user. Only with the server feature `account-deletion` |
 
 Every request that changes something or starts a setup carries `UserSecurityProofDTO`: the current
 password and one-time code, each when the user has it. A missing or wrong proof is answered
@@ -296,6 +297,54 @@ is connected only while it is used, otherwise the device connected last. The nam
 shown to others. Like the status, it is null while others see the user offline or invisible; the user
 always gets their own. A change of the device shown is announced with `CoordinatorUserUpdatedNotification`.
 Clients draw a phone instead of the dot of the online status for a user on a phone.
+
+### Contacts and blocked users
+
+With the server feature `user-relations` the server keeps, for every user, their contacts and the users they
+blocked, the same on all their devices. Both are one-way: the other user is not asked and not told. There are at
+most `Limits.UserRelationsMaxCount` of them together, more is answered `TooManyUserRelations`. Bots have none.
+
+| Request | What it does |
+| --- | --- |
+| `CoordinatorUserRelationsRequest` | All of them (`UserRelationDTO`: the user, `IsContact`, `IsBlocked`) |
+| `CoordinatorSetContactRequest` | Adds a contact or takes it off |
+| `CoordinatorSetBlockedRequest` | Blocks a user or unblocks them; a contact stays one meanwhile |
+
+Every connected device of the user gets `CoordinatorUserRelationChangedNotification`; with neither flag set the
+relation is gone. A deleted user is dropped from every list, announced only as `CoordinatorUserDeletedNotification`.
+
+What the server does about a block:
+
+- Their direct chat is closed to both: writing, editing, reactions, pins and calls are answered
+  `InsufficientPermissions`, a running call ends, and a new direct chat is not created. The history stays.
+- The blocked user cannot add the other to a group or poke them (`InsufficientPermissions`), and their group call
+  does not ring for them, though they may join it.
+- Their typing, push notifications (mentions too) and unread counts do not reach who blocked them.
+
+In channels, groups and voice both still take part, and messages and media of a blocked user are sent as before:
+hiding them is up to the client. Roles and moderation are not affected.
+
+### Reports
+
+With the server feature `reports` users report messages and each other to the moderators of the server: the users
+with the permission `ManageReports`, and the administrators of its panel.
+
+| Request | What it does |
+| --- | --- |
+| `CoordinatorReportMessageRequest` | Reports a message of a chat the sender sees |
+| `CoordinatorReportUserRequest` | Reports a user |
+| `CoordinatorReportsRequest` | Moderators: the open reports and the last closed ones |
+| `CoordinatorSetReportClosedRequest` | Moderators: closes a report or opens it again |
+| `CoordinatorDeleteReportedMessageRequest` | Moderators: deletes the reported message, in a private chat as well |
+
+What is said about one message, or about one user, is one `ReportDTO` with a complaint for each reporter, until it is
+closed. A report has the message as it was when it was first reported: its text, the names of its files and reduced
+images under `/media/reports`. A moderator gets nothing else of a private chat. A user has complaints in at most
+`Limits.OpenReportsPerUserMaxCount` open reports, more is answered `TooManyReports`.
+
+Moderators get `CoordinatorReportChangedNotification` about each change. Neither the reported user is told, nor a
+moderator about a report on themselves: for them it does not exist (`ReportNotFound`). Banning is done with
+`CoordinatorBanRequest`, and needs `BanMembers`, as ever. The server removes a report some months after it was closed.
 
 ### Idle presence
 
@@ -482,6 +531,20 @@ client can send again whatever it did not get an answer to (a lost answer, a rec
 
 All three fields are optional. Older clients send no `ClientMessageId`, and their messages are stored
 every time they are sent; older servers ignore it and answer without `Message`.
+
+## Forwarding messages
+
+With the server feature `message-forwarding`, `ForwardMessageRequest(ChatId, SourceChatId, MessageId)` puts a
+copy of a message into `ChatId` and answers with it in `ForwardMessageResponse.Message`. One request forwards one
+message to one chat; `ClientMessageId` works as above. The sender needs ViewSessions in the source chat (and to
+be its member when it is private), and in the other one what sending takes: ViewSessions, SendMessages, and
+AttachFiles for a message with files.
+
+- The text, the images, the files and the preview of the link go along; the reply, the reactions and the pin stay.
+- The server copies the files, so the copy outlives the message. Without room for them it answers `StorageFull`.
+- `ChatMessageDTO.ForwardedFromUserId` is the first author. The chat it came from is not told.
+- The copy is not edited, and the mentions in its text notify nobody. System messages are not forwarded.
+- Who blocked the first author gets no push of the copy, and it is not counted as unread.
 
 ## Typing activity
 

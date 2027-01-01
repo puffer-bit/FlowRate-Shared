@@ -34,6 +34,12 @@ public static class MediaEndpoints
     /// </summary>
     public const string LinkPreviewImages = "/media/link-previews";
 
+    /// <summary>
+    /// <c>GET {Reports}/{id}</c> returns an image kept with a report, for users who manage reports;
+    /// <see cref="DataTransferObjects.ReportedFileDTO.PreviewUrl"/> holds this path.
+    /// </summary>
+    public const string Reports = "/media/reports";
+
     public const string VariantParameter = "variant";
     public const string VariantOriginal = "original";
     public const string VariantPreview = "preview";
