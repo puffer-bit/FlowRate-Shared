@@ -92,6 +92,8 @@ public class MessageValidatorTests
             new LoginRequest(null, new LoginCodeLoginDTO(new NewDeviceDTO(Key), "ABCD-EFGH-JKMN")),
             new LoginProofRequest("secret", "123456"),
             new DeviceLinkStartRequest(null, new NewDeviceDTO(Key)),
+            new DeviceLinkStartRequest(null, new NewDeviceDTO(Key), null, "ABCD-EFGH-JKMN"),
+            new DeviceInviteRequest(),
             new AccountDevicesRequest(),
             new AccountDeviceRevokeRequest(null),
             new LogoutRequest(),

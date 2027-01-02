@@ -44,3 +44,14 @@ public record DeviceLinkApproveRequest(
 {
     public DeviceLinkApproveResponse ToResponse() => new(RequestId);
 }
+
+/// <summary>
+/// A one-time code for a new device of the sender's account, shown as a QR code for it to scan. It lets nobody in by
+/// itself: a device that comes with it waits until the sender approves it, see
+/// <see cref="Notifications.CoordinatorInfo.DeviceLinkRequestedNotification"/>. A code given to the same connection before stops
+/// working.
+/// </summary>
+public record DeviceInviteRequest : CoordinatorRequest
+{
+    public DeviceInviteResponse ToResponse(string code, DateTimeOffset expiresAt) => new(RequestId, code, expiresAt);
+}

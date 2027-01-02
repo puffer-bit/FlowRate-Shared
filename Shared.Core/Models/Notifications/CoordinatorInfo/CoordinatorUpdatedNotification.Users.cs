@@ -54,6 +54,16 @@ public record DeviceLinkCompletedNotification(UserDTO User, Guid DeviceId)
 public record DeviceLinkDeclinedNotification
     : CoordinatorUpdatedNotification;
 
+/// <summary>
+/// A new device came with the code of <see cref="Requests.Coordinator.Devices.DeviceInviteRequest"/>, which only the connection that
+/// asked for the code is told. It waits for <see cref="Requests.Coordinator.Devices.DeviceLinkApproveRequest"/> with <paramref name="Code"/>.
+/// </summary>
+/// <param name="Code">The code of the link, not of the invite.</param>
+/// <param name="Device">What the new device told about itself; null when it did not.</param>
+/// <param name="Address">The IP address it connected from.</param>
+public record DeviceLinkRequestedNotification(string Code, DeviceInfoDTO? Device, string? Address)
+    : CoordinatorUpdatedNotification;
+
 public record CoordinatorUserBannedNotification(int UserId, string? Reason = null)
     : CoordinatorUpdatedNotification;
 

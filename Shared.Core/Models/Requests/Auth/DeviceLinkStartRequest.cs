@@ -11,10 +11,16 @@ namespace Shared.Models.Requests.Auth;
 /// <see cref="Notifications.CoordinatorInfo.DeviceLinkCompletedNotification"/> or
 /// <see cref="Notifications.CoordinatorInfo.DeviceLinkDeclinedNotification"/>.
 /// </summary>
+/// <param name="InviteCode">
+/// The code a device of the account showed, from <see cref="Coordinator.Devices.DeviceInviteRequest"/>. That device is asked at
+/// once, so nobody has to enter the code of the answer. An unknown one is answered with
+/// <see cref="Enums.ErrorCode.DeviceLinkNotFound"/>.
+/// </param>
 public record DeviceLinkStartRequest(
     [property: StringLength(Limits.PasswordMaxLength)] string? ServerPassword,
     [property: Required] NewDeviceDTO NewDevice,
-    DeviceInfoDTO? Device = null) : AuthRequest
+    DeviceInfoDTO? Device = null,
+    [property: StringLength(Limits.LinkCodeMaxLength), NoControlCharacters] string? InviteCode = null) : AuthRequest
 {
     public DeviceLinkStartResponse ToResponse(string code, DateTimeOffset expiresAt) => new(RequestId, code, expiresAt);
 }
