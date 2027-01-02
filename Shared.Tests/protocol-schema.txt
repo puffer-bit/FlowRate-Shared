@@ -1,4 +1,4 @@
-version 4.8
+version 4.10
 AccountDeviceAddedNotification.Device: AccountDeviceDTO
 AccountDeviceDTO.AddedBy: DeviceLoginMethod
 AccountDeviceDTO.CreatedAt: DateTimeOffset
@@ -164,12 +164,15 @@ BaseMessage <- "DeleteMessageResponse": DeleteMessageResponse
 BaseMessage <- "DeleteSessionCategoryRequest": DeleteSessionCategoryRequest
 BaseMessage <- "DeleteSessionRequest": DeleteSessionRequest
 BaseMessage <- "DeleteSessionResponse": DeleteSessionResponse
+BaseMessage <- "DeviceInviteRequest": DeviceInviteRequest
+BaseMessage <- "DeviceInviteResponse": DeviceInviteResponse
 BaseMessage <- "DeviceLinkApproveRequest": DeviceLinkApproveRequest
 BaseMessage <- "DeviceLinkApproveResponse": DeviceLinkApproveResponse
 BaseMessage <- "DeviceLinkCompletedNotification": DeviceLinkCompletedNotification
 BaseMessage <- "DeviceLinkDeclinedNotification": DeviceLinkDeclinedNotification
 BaseMessage <- "DeviceLinkInfoRequest": DeviceLinkInfoRequest
 BaseMessage <- "DeviceLinkInfoResponse": DeviceLinkInfoResponse
+BaseMessage <- "DeviceLinkRequestedNotification": DeviceLinkRequestedNotification
 BaseMessage <- "DeviceLinkStartRequest": DeviceLinkStartRequest
 BaseMessage <- "DeviceLinkStartResponse": DeviceLinkStartResponse
 BaseMessage <- "EditMessageRequest": EditMessageRequest
@@ -183,6 +186,8 @@ BaseMessage <- "HybridSessionConnectTransportRequest": HybridSessionConnectTrans
 BaseMessage <- "HybridSessionConnectTransportResponse": HybridSessionConnectTransportResponse
 BaseMessage <- "HybridSessionCreatedNotification": HybridSessionCreatedNotification
 BaseMessage <- "HybridSessionDeletedNotification": HybridSessionDeletedNotification
+BaseMessage <- "HybridSessionDrawRequest": HybridSessionDrawRequest
+BaseMessage <- "HybridSessionDrawnNotification": HybridSessionDrawnNotification
 BaseMessage <- "HybridSessionJoinRequest": HybridSessionJoinRequest
 BaseMessage <- "HybridSessionJoinResponse": HybridSessionJoinResponse
 BaseMessage <- "HybridSessionMovePeerRequest": HybridSessionMovePeerRequest
@@ -212,12 +217,16 @@ BaseMessage <- "HybridSessionResumeInboundsRequest": HybridSessionResumeInbounds
 BaseMessage <- "HybridSessionResumeInboundsResponse": HybridSessionResumeInboundsResponse
 BaseMessage <- "HybridSessionSFUNodeChangedNotification": HybridSessionSFUNodeChangedNotification
 BaseMessage <- "HybridSessionSFUNodeConnectionChangedNotification": HybridSessionSFUNodeConnectionChangedNotification
+BaseMessage <- "HybridSessionScreenDrawingChangedNotification": HybridSessionScreenDrawingChangedNotification
+BaseMessage <- "HybridSessionScreenDrawingForbiddenNotification": HybridSessionScreenDrawingForbiddenNotification
 BaseMessage <- "HybridSessionSetAfkRequest": HybridSessionSetAfkRequest
 BaseMessage <- "HybridSessionSetAfkResponse": HybridSessionSetAfkResponse
 BaseMessage <- "HybridSessionSetMediaSubscriptionRequest": HybridSessionSetMediaSubscriptionRequest
 BaseMessage <- "HybridSessionSetMediaSubscriptionResponse": HybridSessionSetMediaSubscriptionResponse
 BaseMessage <- "HybridSessionSetMicrophoneMuteRequest": HybridSessionSetMicrophoneMuteRequest
 BaseMessage <- "HybridSessionSetMicrophoneMuteResponse": HybridSessionSetMicrophoneMuteResponse
+BaseMessage <- "HybridSessionSetScreenDrawingRequest": HybridSessionSetScreenDrawingRequest
+BaseMessage <- "HybridSessionSetScreenDrawingResponse": HybridSessionSetScreenDrawingResponse
 BaseMessage <- "HybridSessionSetScreenShareWatchRequest": HybridSessionSetScreenShareWatchRequest
 BaseMessage <- "HybridSessionSetScreenShareWatchResponse": HybridSessionSetScreenShareWatchResponse
 BaseMessage <- "HybridSessionSetSoundMuteRequest": HybridSessionSetSoundMuteRequest
@@ -829,6 +838,10 @@ DeviceInfoDTO.Architecture: String
 DeviceInfoDTO.Name: String
 DeviceInfoDTO.OsVersion: String
 DeviceInfoDTO.Platform: String
+DeviceInviteRequest.RequestId: Guid
+DeviceInviteResponse.Code: String
+DeviceInviteResponse.ExpiresAt: DateTimeOffset
+DeviceInviteResponse.RequestId: Guid
 DeviceLinkApproveRequest.Approve: Boolean
 DeviceLinkApproveRequest.Code: String
 DeviceLinkApproveRequest.RequestId: Guid
@@ -840,7 +853,11 @@ DeviceLinkInfoRequest.RequestId: Guid
 DeviceLinkInfoResponse.Address: String
 DeviceLinkInfoResponse.Device: DeviceInfoDTO
 DeviceLinkInfoResponse.RequestId: Guid
+DeviceLinkRequestedNotification.Address: String
+DeviceLinkRequestedNotification.Code: String
+DeviceLinkRequestedNotification.Device: DeviceInfoDTO
 DeviceLinkStartRequest.Device: DeviceInfoDTO
+DeviceLinkStartRequest.InviteCode: String
 DeviceLinkStartRequest.NewDevice: NewDeviceDTO
 DeviceLinkStartRequest.RequestId: Guid
 DeviceLinkStartRequest.ServerPassword: String
@@ -917,6 +934,18 @@ HybridSessionDTO.PermissionOverrides: List<SessionPermissionOverrideDTO>
 HybridSessionDTO.SessionType: SessionType
 HybridSessionDTO.State: HybridSessionNodeState
 HybridSessionDeletedNotification.SessionId: Int32
+HybridSessionDrawRequest.Points: List<Int32>
+HybridSessionDrawRequest.RequestId: Guid
+HybridSessionDrawRequest.SessionId: Int32
+HybridSessionDrawRequest.SharerUserId: Int32
+HybridSessionDrawRequest.StrokeId: Int32
+HybridSessionDrawRequest.Style: StrokeStyleDTO
+HybridSessionDrawnNotification.Points: List<Int32>
+HybridSessionDrawnNotification.SessionId: Int32
+HybridSessionDrawnNotification.SharerUserId: Int32
+HybridSessionDrawnNotification.StrokeId: Int32
+HybridSessionDrawnNotification.Style: StrokeStyleDTO
+HybridSessionDrawnNotification.UserId: Int32
 HybridSessionJoinRequest.ClientEpoch: String
 HybridSessionJoinRequest.DecodedCodecs: List<WebRTCVideoCodecs>
 HybridSessionJoinRequest.IsCameraOnDemand: Boolean
@@ -1014,6 +1043,12 @@ HybridSessionResumeInboundsResponse.RequestId: Guid
 HybridSessionSFUNodeChangedNotification.SessionId: Int32
 HybridSessionSFUNodeConnectionChangedNotification.IsConnected: Boolean
 HybridSessionSFUNodeConnectionChangedNotification.SessionId: Int32
+HybridSessionScreenDrawingChangedNotification.IsAllowed: Boolean
+HybridSessionScreenDrawingChangedNotification.SessionId: Int32
+HybridSessionScreenDrawingChangedNotification.SharerUserId: Int32
+HybridSessionScreenDrawingForbiddenNotification.IsForbidden: Boolean
+HybridSessionScreenDrawingForbiddenNotification.SessionId: Int32
+HybridSessionScreenDrawingForbiddenNotification.SharerUserId: Int32
 HybridSessionSetAfkRequest.IsAfk: Boolean
 HybridSessionSetAfkRequest.Reason: String
 HybridSessionSetAfkRequest.RequestId: Guid
@@ -1032,6 +1067,12 @@ HybridSessionSetMicrophoneMuteRequest.RequestId: Guid
 HybridSessionSetMicrophoneMuteRequest.SessionId: Int32
 HybridSessionSetMicrophoneMuteResponse.IsMuted: Boolean
 HybridSessionSetMicrophoneMuteResponse.RequestId: Guid
+HybridSessionSetScreenDrawingRequest.ForbiddenUserIds: List<Int32>
+HybridSessionSetScreenDrawingRequest.IsAllowed: Boolean
+HybridSessionSetScreenDrawingRequest.RequestId: Guid
+HybridSessionSetScreenDrawingRequest.SessionId: Int32
+HybridSessionSetScreenDrawingResponse.IsAllowed: Boolean
+HybridSessionSetScreenDrawingResponse.RequestId: Guid
 HybridSessionSetScreenShareWatchRequest.IsWatching: Boolean
 HybridSessionSetScreenShareWatchRequest.RequestId: Guid
 HybridSessionSetScreenShareWatchRequest.SessionId: Int32
@@ -1222,6 +1263,7 @@ PeerDTO.IsListening: Boolean
 PeerDTO.IsMicrophoneMuted: Boolean
 PeerDTO.IsRejected: Boolean
 PeerDTO.IsScreenAudioActive: Boolean
+PeerDTO.IsScreenDrawingAllowed: Boolean
 PeerDTO.IsScreenShareActive: Boolean
 PeerDTO.IsSoundMuted: Boolean
 PeerDTO.IsVideoShareActive: Boolean
@@ -1365,6 +1407,10 @@ SetMessageReactionRequest.IsAdded: Boolean
 SetMessageReactionRequest.MessageId: Int32
 SetMessageReactionRequest.RequestId: Guid
 SetMessageReactionResponse.RequestId: Guid
+StrokeKind = enum Line=0
+StrokeStyleDTO.Color: String
+StrokeStyleDTO.Kind: StrokeKind
+StrokeStyleDTO.Width: Int32?
 TextChatUserDTO.IsAdmin: Boolean
 TextChatUserDTO.UserId: Int32
 TimeSpan = MillisecondsConverter

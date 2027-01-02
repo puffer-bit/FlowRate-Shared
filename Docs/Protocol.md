@@ -248,6 +248,25 @@ open, logged out, until then. The QR code holds the app link `flowrate://link?co
 `flowrate-link:<code>` of earlier builds. A completed link logs the new
 device in at once.
 
+With the server feature `device-invite` it also goes the other way, for a new phone and an account on a computer without a
+camera:
+
+```
+new device                       coordinator                         device of the account
+  │                                  │ ◄─────────────── DeviceInviteRequest │
+  │                                  │ DeviceInviteResponse ──────────────► │
+  │                                  │                (Code shown as a QR)  │
+  │ DeviceLinkStartRequest ────────► │                                      │
+  │   (InviteCode)                   │ DeviceLinkRequestedNotification ───► │
+  │ ◄──── DeviceLinkStartResponse    │                    (the user is asked)
+  │                                  │ ◄────────── DeviceLinkApproveRequest │
+  │ ◄─ DeviceLinkCompletedNotification or DeviceLinkDeclinedNotification     │
+```
+
+The invite is good once and for five minutes, while the connection that asked for it lives; a new one replaces it. It is no
+login by itself, since a QR code on a screen may be seen by others: the new device waits for the approval as above, and only
+the user who invited it can give it. The QR code holds `flowrate://device?host=<host>&port=<port>&cert=<fingerprint>&code=<code>`.
+
 ### Devices of the account
 
 | Request | Does |
@@ -255,7 +274,7 @@ device in at once.
 | `AccountDevicesRequest` | The devices of the account, the latest used first; `IsCurrent` marks the asking one |
 | `AccountDeviceRevokeRequest` | Removes one device (not the current one), or every other one with `DeviceId` null; no proof asked |
 | `LogoutRequest` | Removes the current device; the server answers and closes the connection |
-| `DeviceLinkInfoRequest`, `DeviceLinkApproveRequest` | See above |
+| `DeviceLinkInfoRequest`, `DeviceLinkApproveRequest`, `DeviceInviteRequest` | See above |
 
 A removed device that is connected gets `AccountDeviceEndedNotification` (`Revoked` or `LoggedOut`) and
 is closed. The client drops its key and does not reconnect on its own.
@@ -790,6 +809,29 @@ session: an inbound of a voice or a camera (paused only while the client gets re
 its sound it watches (one paused after watching or after the share stopped does not). The server sets it from what
 the SFU sends, so a client cannot hide it. Clients show it on bots only, as a recording mark: a person receives the
 voices all the time.
+
+## Drawing on a shared screen
+
+With the server feature `screen-drawing` the viewers of a screen share draw on it. The lines are not part of the
+picture: clients show them over it and let them fade by themselves. The server keeps none.
+
+Who shares lets the viewers draw with `HybridSessionSetScreenDrawingRequest(SessionId, IsAllowed, ForbiddenUserIds)`, which
+is `MediaNotActive` without a running share. It carries the whole state each time. Everyone in the session gets
+`HybridSessionScreenDrawingChangedNotification`, and whoever comes later `PeerDTO.IsScreenDrawingAllowed`. A forbidden user
+alone is told, with `HybridSessionScreenDrawingForbiddenNotification`, and again on each start of watching. All of it ends
+with the share. A restart (`IsRestarting`) keeps it, so a client sends the state after every start, also when it is off.
+
+A viewer sends the points of a line with `HybridSessionDrawRequest` about every 50 ms, which the one who shares and the
+other viewers get as `HybridSessionDrawnNotification`:
+
+- `Points` are triples `x, y, t`: the place in the picture from 0 to 10000 and the milliseconds since the line was
+  begun. At most 32 points in a message; a line of one point is a mark.
+- `StrokeId` is the same in all parts of a line.
+- `Style` is how the line looks, null for the usual. Clients do not use it yet.
+
+The request has no answer when it is well formed. The server drops it silently when drawing is off, the sender does
+not watch the share, is forbidden to draw or blocked by who shares, or sends more than 25 in a second. A receiver whose
+connection is behind misses some parts.
 
 ## Server restarts
 

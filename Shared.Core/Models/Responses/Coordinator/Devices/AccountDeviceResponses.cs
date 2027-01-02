@@ -17,3 +17,5 @@ public record DeviceLinkInfoResponse(
     string? Address) : CoordinatorResponse(RequestId);
 
 public record DeviceLinkApproveResponse(Guid RequestId) : CoordinatorResponse(RequestId);
+
+public record DeviceInviteResponse(Guid RequestId, string Code, DateTimeOffset ExpiresAt) : CoordinatorResponse(RequestId);

@@ -103,6 +103,16 @@ public sealed class HexBytesAttribute(int length) : ValidationAttribute
     public override string FormatErrorMessage(string name) => $"{name} must be {length} bytes in hex.";
 }
 
+/// <summary>A color without transparency, #RRGGBB.</summary>
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
+public sealed class HexColorAttribute : ValidationAttribute
+{
+    public override bool IsValid(object? value) =>
+        value is not string text || (text.Length == Limits.StrokeColorLength && text[0] == '#' && text.Skip(1).All(char.IsAsciiHexDigit));
+
+    public override string FormatErrorMessage(string name) => $"{name} must be a color like #RRGGBB.";
+}
+
 /// <summary>Exactly <paramref name="length"/> bytes written in base64.</summary>
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter)]
 public sealed class Base64BytesAttribute(int length) : ValidationAttribute

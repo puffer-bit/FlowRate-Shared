@@ -8,7 +8,7 @@ public static class ServerFeatures
 {
     /// <summary>Every feature this build of Shared knows of; the server sends those it serves.</summary>
     public static IReadOnlyList<string> All { get; } = [H264High, StreamSettings, CameraOnDemand, AccountDeletion,
-        UserRelations, MessageForwarding, Reports];
+        UserRelations, MessageForwarding, Reports, ScreenDrawing, DeviceInvite];
 
     /// <summary>
     /// The SFU takes H.264 High streams next to Constrained Baseline and fills Outbound/Inbound.Profile
@@ -38,4 +38,13 @@ public static class ServerFeatures
 
     /// <summary>Users report messages and each other to the moderators of the server (protocol 4.8).</summary>
     public const string Reports = "reports";
+
+    /// <summary>
+    /// The viewers of a shared screen draw on it when who shares lets them: HybridSessionSetScreenDrawingRequest and
+    /// HybridSessionDrawRequest (protocol 4.9).
+    /// </summary>
+    public const string ScreenDrawing = "screen-drawing";
+
+    /// <summary>A device of an account shows a code that a new device scans: DeviceInviteRequest (protocol 4.10).</summary>
+    public const string DeviceInvite = "device-invite";
 }

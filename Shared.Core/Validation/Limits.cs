@@ -118,6 +118,17 @@ public static class Limits
 
     public const int ClientEpochMaxLength = 36;
     public const int ResumedInboundsMaxCount = 256;
+
+    public const int ScreenDrawingForbiddenMaxCount = 1000;
+    /// <summary>x, y and t of one point of a stroke.</summary>
+    public const int StrokePointSize = 3;
+    /// <summary>In one message; a client sends one about every 50 ms.</summary>
+    public const int StrokePointsMaxCount = 32;
+    public const int StrokeCoordinateMax = 10_000;
+    public const int StrokeTimeMaxMs = 60 * 60 * 1000;
+    public const int StrokeColorLength = 7;
+    public const int StrokeWidthMax = 20;
+
     public const int DTLSFingerprintsMaxCount = 5;
     public const int DTLSAlgorithmMaxLength = 16;
 

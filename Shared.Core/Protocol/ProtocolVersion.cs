@@ -131,6 +131,12 @@ public static class ProtocolVersion
     //    CoordinatorReportsRequest, CoordinatorSetReportClosedRequest, CoordinatorDeleteReportedMessageRequest,
     //    CoordinatorReportChangedNotification, MediaEndpoints.Reports, ErrorCode.ReportNotFound and TooManyReports,
     //    the server feature reports.
+    // 4.9: viewers draw on a shared screen: HybridSessionSetScreenDrawingRequest/Response, HybridSessionDrawRequest (not
+    //    answered), HybridSessionScreenDrawingChangedNotification, HybridSessionScreenDrawingForbiddenNotification,
+    //    HybridSessionDrawnNotification, PeerDTO.IsScreenDrawingAllowed, the server feature screen-drawing. StrokeStyleDTO
+    //    is checked and passed on, but clients neither fill nor read it yet.
+    // 4.10: a device of the account shows a code for a new one: DeviceInviteRequest/Response, DeviceLinkStartRequest.InviteCode,
+    //    DeviceLinkRequestedNotification, the server feature device-invite.
     //
     // Protocol 4 is frozen. What follows keeps it readable both ways, so a change needs no new version:
     // - A new field is optional: no `required`, and a default that means what older senders meant.
@@ -150,7 +156,7 @@ public static class ProtocolVersion
     /// The minor version of <see cref="Current"/>: raised by changes older readers still understand. Only for
     /// people and logs; it is not sent and never decides whether a client is served.
     /// </summary>
-    public const int Minor = 8;
+    public const int Minor = 10;
 
     /// <summary>The version as people read it, like 4.1.</summary>
     public static string Display => $"{Current}.{Minor}";
